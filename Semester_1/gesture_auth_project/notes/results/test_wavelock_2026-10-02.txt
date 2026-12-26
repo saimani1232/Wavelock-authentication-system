@@ -1,0 +1,27 @@
+# python test_wavelock.py  (2026-10-02T15:34:53+05:30, Python 3.12.4)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1790935636.758781   31496 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1790935636.791086   24236 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+PASS  test_usernames
+PASS  test_registration_roundtrip_and_listing
+PASS  test_genuine_accepted
+PASS  test_wrong_finger_order_rejected
+PASS  test_trajectory_gate
+PASS  test_dtw_gate_is_enforced
+PASS  test_face_reasons_and_soft_consensus
+PASS  test_face_classification_tiers
+PASS  test_kinematic_frame_rate_stability
+PASS  test_legacy_profile_still_works
+PASS  test_smoothed_profile_requires_live_sequence
+PASS  test_face_preserved_and_replaced
+PASS  test_failed_save_keeps_old_profile
+PASS  test_corrupted_config_is_reported_not_overwritten
+PASS  test_template_aging_keeps_everything_aligned
+PASS  test_evaluation_scripts_run
+PASS  test_ui_evaluate_attempt_and_dashboard
+PASS  test_models_and_mediapipe_load
+
+18/18 passed
+exit=0
+templates/res unchanged
