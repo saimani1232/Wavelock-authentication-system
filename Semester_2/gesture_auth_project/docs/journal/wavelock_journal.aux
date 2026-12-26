@@ -1,0 +1,223 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{tari2006}
+\citation{aviv2010}
+\citation{vonzezschwitz2013}
+\citation{sakoe1978}
+\citation{airauth,leappassword,dtwknn,inairsig}
+\citation{saebae2012}
+\citation{flash1985}
+\citation{mediapipe}
+\citation{yunet,sface}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\citation{airauth}
+\citation{leappassword}
+\citation{dtwknn}
+\citation{inairsig}
+\citation{traceablesig}
+\citation{behera2021}
+\citation{saebae2012}
+\citation{airauth}
+\citation{leappassword}
+\citation{dtwknn}
+\citation{inairsig}
+\citation{traceablesig}
+\citation{sanchezreillo2000}
+\citation{plouffe2016,devineau2018,dhgd2024}
+\citation{kittler1998}
+\citation{ramachandra2017}
+\citation{chingovska2012}
+\citation{pan2007}
+\citation{kollreider2007}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Literature Review}{3}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{3}{Literature Review}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}In-Air and Touch Gesture Authentication}{3}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Hand Geometry and Skeleton-Based Recognition}{3}{subsection.2.2}\protected@file@percent }
+\citation{uludag2004}
+\citation{rattani2009}
+\citation{jain2008}
+\citation{iso24745}
+\citation{iso19795}
+\citation{mansfield2002}
+\citation{iso30107}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Closest authentication systems: sensor, data, attacks tested and reported results (GAR: genuine acceptance rate; FAR: false acceptance rate; FRR: false rejection rate; EER: equal error rate; IMU: inertial measurement unit).}}{4}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:related}{{1}{4}{Closest authentication systems: sensor, data, attacks tested and reported results (GAR: genuine acceptance rate; FAR: false acceptance rate; FRR: false rejection rate; EER: equal error rate; IMU: inertial measurement unit)}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Face Presentation Attacks and Liveness}{4}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Template Update and Template Protection}{4}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Evaluation Practice}{5}{subsection.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Research Gap}{5}{subsection.2.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Materials and Methods}{5}{section.3}\protected@file@percent }
+\newlabel{sec:methods}{{3}{5}{Materials and Methods}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Threat Model}{5}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:threat}{{3.1}{5}{Threat Model}{subsection.3.1}{}}
+\citation{mediapipe}
+\citation{rabiner1975}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Attacker classes, countermeasures and available evidence.}}{6}{table.caption.2}\protected@file@percent }
+\newlabel{tab:threats}{{2}{6}{Attacker classes, countermeasures and available evidence}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}System Overview}{6}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:overview}{{3.2}{6}{System Overview}{subsection.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Data Acquisition and Normalization}{6}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:norm}{{3.3}{6}{Data Acquisition and Normalization}{subsection.3.3}{}}
+\newlabel{eq:spatial}{{1}{6}{Data Acquisition and Normalization}{equation.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces WaveLock architecture. After the liveness challenge the user starts a 3~s recording; the hand landmarks are trimmed to the moving span and feed three streams (pose, wrist path and kinematic sequence), and the face is verified on frames of the same recording. Access requires at least one template to pass every gesture gate together with FaceOK, AnthroOK$'$ and, for a standard profile, KinOK. Dashed arrows: thresholds and baselines read from, and guarded updates written to, the enrolled profile.}}{7}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:arch}{{1}{7}{WaveLock architecture. After the liveness challenge the user starts a 3~s recording; the hand landmarks are trimmed to the moving span and feed three streams (pose, wrist path and kinematic sequence), and the face is verified on frames of the same recording. Access requires at least one template to pass every gesture gate together with FaceOK, AnthroOK$'$ and, for a standard profile, KinOK. Dashed arrows: thresholds and baselines read from, and guarded updates written to, the enrolled profile}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Temporal Trim}{7}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:trim}{{3.4}{7}{Temporal Trim}{subsection.3.4}{}}
+\citation{sakoe1978}
+\citation{dtaidistance}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Sign-in sequence. Liveness failures and denied decisions count as failed attempts; not starting the recording within 20~s after a passed challenge only returns to the ready state.}}{8}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:sequence}{{2}{8}{Sign-in sequence. Liveness failures and denied decisions count as failed attempts; not starting the recording within 20~s after a passed challenge only returns to the ready state}{figure.caption.4}{}}
+\newlabel{alg:trim}{{1}{8}{Temporal Trim}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Gesture-Shape Layer}{8}{subsection.3.5}\protected@file@percent }
+\citation{levenshtein1966}
+\citation{flash1985}
+\citation{flash1985}
+\newlabel{eq:finger}{{3}{9}{Gesture-Shape Layer}{equation.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Finger-Transition Order}{9}{subsection.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Hand Biometrics and Check Level}{9}{subsection.3.7}\protected@file@percent }
+\newlabel{sec:hand}{{3.7}{9}{Hand Biometrics and Check Level}{subsection.3.7}{}}
+\newlabel{eq:anthro}{{5}{9}{Hand Biometrics and Check Level}{equation.5}{}}
+\citation{flash1985}
+\citation{savitzky1964}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Hand-biometric features. (a)~The five ratios on the MediaPipe landmarks (schematic hand; shaded: palm plate). (b)~Fingertip velocity-envelope features: minimum-jerk profile~\cite  {flash1985} and a hesitant movement (illustrative curves, not measured data; dotted line: near-zero level for pause detection).}}{10}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:features}{{3}{10}{Hand-biometric features. (a)~The five ratios on the MediaPipe landmarks (schematic hand; shaded: palm plate). (b)~Fingertip velocity-envelope features: minimum-jerk profile~\cite {flash1985} and a hesitant movement (illustrative curves, not measured data; dotted line: near-zero level for pause detection)}{figure.caption.5}{}}
+\newlabel{eq:kin}{{7}{10}{Hand Biometrics and Check Level}{equation.7}{}}
+\citation{yunet}
+\citation{sface}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Face Anchor}{11}{subsection.3.8}\protected@file@percent }
+\newlabel{sec:face}{{3.8}{11}{Face Anchor}{subsection.3.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}Liveness Challenge}{11}{subsection.3.9}\protected@file@percent }
+\newlabel{sec:liveness}{{3.9}{11}{Liveness Challenge}{subsection.3.9}{}}
+\newlabel{eq:thumb}{{8}{11}{Liveness Challenge}{equation.8}{}}
+\citation{kittler1998}
+\newlabel{alg:liveness}{{2}{12}{Liveness Challenge}{algorithm.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.10}Decision Rule and Lockout}{12}{subsection.3.10}\protected@file@percent }
+\newlabel{sec:decision}{{3.10}{12}{Decision Rule and Lockout}{subsection.3.10}{}}
+\newlabel{eq:decision}{{10}{12}{Decision Rule and Lockout}{equation.10}{}}
+\citation{leys2013}
+\citation{uludag2004,rattani2009}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.11}Enrollment and Threshold Calibration}{13}{subsection.3.11}\protected@file@percent }
+\newlabel{sec:enroll}{{3.11}{13}{Enrollment and Threshold Calibration}{subsection.3.11}{}}
+\newlabel{eq:tau}{{11}{13}{Enrollment and Threshold Calibration}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.12}Guarded Template Aging}{13}{subsection.3.12}\protected@file@percent }
+\newlabel{sec:aging}{{3.12}{13}{Guarded Template Aging}{subsection.3.12}{}}
+\newlabel{alg:aging}{{3}{13}{Guarded Template Aging}{algorithm.3}{}}
+\citation{dpapi}
+\citation{jain2008,iso24745}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.13}Profile Protection}{14}{subsection.3.13}\protected@file@percent }
+\newlabel{sec:protection}{{3.13}{14}{Profile Protection}{subsection.3.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.14}Implementation}{14}{subsection.3.14}\protected@file@percent }
+\newlabel{sec:impl}{{3.14}{14}{Implementation}{subsection.3.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.15}Participants and Data}{14}{subsection.3.15}\protected@file@percent }
+\newlabel{sec:data}{{3.15}{14}{Participants and Data}{subsection.3.15}{}}
+\citation{airauth}
+\citation{dtwknn}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Browser front end during sign-in, captured with the simulated camera of the test suite: (a)~liveness challenge (finger count) and (b)~passed challenge waiting for the user to start the recording.}}{15}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:ui}{{4}{15}{Browser front end during sign-in, captured with the simulated camera of the test suite: (a)~liveness challenge (finger count) and (b)~passed challenge waiting for the user to start the recording}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.16}Evaluation Protocols}{15}{subsection.3.16}\protected@file@percent }
+\newlabel{sec:protocols}{{3.16}{15}{Evaluation Protocols}{subsection.3.16}{}}
+\citation{iso30107}
+\citation{clopper1934}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.17}Metrics and Statistical Analysis}{16}{subsection.3.17}\protected@file@percent }
+\newlabel{sec:stats}{{3.17}{16}{Metrics and Statistical Analysis}{subsection.3.17}{}}
+\citation{dtwknn}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{17}{section.4}\protected@file@percent }
+\newlabel{sec:results}{{4}{17}{Results}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Real Recordings}{17}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:res-real}{{4.1}{17}{Real Recordings}{subsection.4.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Accepted trials on the real recordings of five participants (MEASURED; face layer off).}}{17}{table.caption.7}\protected@file@percent }
+\newlabel{tab:real}{{3}{17}{Accepted trials on the real recordings of five participants (MEASURED; face layer off)}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Start-Time Shift}{17}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:res-timing}{{4.2}{17}{Start-Time Shift}{subsection.4.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Genuine leave-one-out trials accepted when the gesture starts $s$ frames earlier ($-$) or later ($+$) inside an unchanged recording window (real recordings of five participants, shift simulated; 25 trials per point).}}{18}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:timing}{{5}{18}{Genuine leave-one-out trials accepted when the gesture starts $s$ frames earlier ($-$) or later ($+$) inside an unchanged recording window (real recordings of five participants, shift simulated; 25 trials per point)}{figure.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Simulated Attacks}{18}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:res-sim}{{4.3}{18}{Simulated Attacks}{subsection.4.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Hand-only benchmark (no face): accepted trials of 150 (5 profiles $\times $ 30; SIMULATED). The interval refers to the last column.}}{18}{table.caption.9}\protected@file@percent }
+\newlabel{tab:simhand}{{4}{18}{Hand-only benchmark (no face): accepted trials of 150 (5 profiles $\times $ 30; SIMULATED). The interval refers to the last column}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Operating Point}{18}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:res-operating}{{4.4}{18}{Operating Point}{subsection.4.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Multimodal benchmark: accepted trials of 150 (5 profiles $\times $ 30; SIMULATED; face cosines assumed; liveness challenge not exercised).}}{19}{table.caption.10}\protected@file@percent }
+\newlabel{tab:simmulti}{{5}{19}{Multimodal benchmark: accepted trials of 150 (5 profiles $\times $ 30; SIMULATED; face cosines assumed; liveness challenge not exercised)}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Liveness Measurements}{19}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:res-liveness}{{4.5}{19}{Liveness Measurements}{subsection.4.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Thumb-tip reach beyond the index knuckle, Eq.~\eqref  {eq:thumb}, on all 2017 frames of the five participants' recordings (MEASURED); the dashed line is the threshold of the liveness finger count.}}{19}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:thumb}{{6}{19}{Thumb-tip reach beyond the index knuckle, Eq.~\eqref {eq:thumb}, on all 2017 frames of the five participants' recordings (MEASURED); the dashed line is the threshold of the liveness finger count}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Mirrored Hand and Matcher Variants}{19}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:res-variants}{{4.6}{19}{Mirrored Hand and Matcher Variants}{subsection.4.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Genuine trials accepted (of 25) by the matcher variants on the real recordings (MEASURED; zero-effort impostors rejected by every variant).}}{20}{table.caption.12}\protected@file@percent }
+\newlabel{tab:variants}{{6}{20}{Genuine trials accepted (of 25) by the matcher variants on the real recordings (MEASURED; zero-effort impostors rejected by every variant)}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Matching Latency}{20}{subsection.4.7}\protected@file@percent }
+\newlabel{sec:res-latency}{{4.7}{20}{Matching Latency}{subsection.4.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}Live Sign-In Observations}{20}{subsection.4.8}\protected@file@percent }
+\newlabel{sec:res-live}{{4.8}{20}{Live Sign-In Observations}{subsection.4.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Live sign-ins with the P6 profile (MEASURED; one person; liveness failures not included).}}{20}{table.caption.13}\protected@file@percent }
+\newlabel{tab:live}{{7}{20}{Live sign-ins with the P6 profile (MEASURED; one person; liveness failures not included)}{table.caption.13}{}}
+\citation{airauth}
+\citation{dtwknn}
+\citation{leappassword}
+\citation{pan2007,kollreider2007}
+\citation{rabiner1975}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion}{21}{section.5}\protected@file@percent }
+\newlabel{sec:discussion}{{5}{21}{Discussion}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Principal Findings}{21}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Comparison with Previous Studies}{21}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Practical Implications}{22}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Limitations}{22}{subsection.5.4}\protected@file@percent }
+\citation{iso30107}
+\citation{iso19795}
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{tari2006}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusions}{23}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{23}{Conclusions}{section.6}{}}
+\bibcite{aviv2010}{2}
+\bibcite{vonzezschwitz2013}{3}
+\bibcite{sakoe1978}{4}
+\bibcite{airauth}{5}
+\bibcite{leappassword}{6}
+\bibcite{dtwknn}{7}
+\bibcite{inairsig}{8}
+\bibcite{saebae2012}{9}
+\bibcite{flash1985}{10}
+\bibcite{mediapipe}{11}
+\bibcite{yunet}{12}
+\bibcite{sface}{13}
+\bibcite{traceablesig}{14}
+\bibcite{behera2021}{15}
+\bibcite{sanchezreillo2000}{16}
+\bibcite{plouffe2016}{17}
+\bibcite{devineau2018}{18}
+\bibcite{dhgd2024}{19}
+\bibcite{kittler1998}{20}
+\bibcite{ramachandra2017}{21}
+\bibcite{chingovska2012}{22}
+\bibcite{pan2007}{23}
+\bibcite{kollreider2007}{24}
+\bibcite{uludag2004}{25}
+\bibcite{rattani2009}{26}
+\bibcite{jain2008}{27}
+\bibcite{iso24745}{28}
+\bibcite{iso19795}{29}
+\bibcite{mansfield2002}{30}
+\bibcite{iso30107}{31}
+\bibcite{rabiner1975}{32}
+\bibcite{dtaidistance}{33}
+\bibcite{levenshtein1966}{34}
+\bibcite{savitzky1964}{35}
+\bibcite{leys2013}{36}
+\bibcite{dpapi}{37}
+\bibcite{clopper1934}{38}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Notation and Constants}{27}{appendix.A}\protected@file@percent }
+\newlabel{app:notation}{{A}{27}{Notation and Constants}{appendix.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Symbols and fixed constants of WaveLock (values from the source code).}}{27}{table.caption.14}\protected@file@percent }
+\newlabel{tab:notation}{{8}{27}{Symbols and fixed constants of WaveLock (values from the source code)}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Per-Participant Simulated Results}{27}{appendix.B}\protected@file@percent }
+\newlabel{app:peruser}{{B}{27}{Per-Participant Simulated Results}{appendix.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Accepted trials (of 30) per participant for the full decision (SIMULATED). Hand-only: no face; multimodal: with the face layer.}}{27}{table.caption.15}\protected@file@percent }
+\newlabel{tab:peruser}{{9}{27}{Accepted trials (of 30) per participant for the full decision (SIMULATED). Hand-only: no face; multimodal: with the face layer}{table.caption.15}{}}
+\gdef \@abspage@last{27}
