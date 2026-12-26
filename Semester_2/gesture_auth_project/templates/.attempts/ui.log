@@ -1,0 +1,5 @@
+{"time": "2026-10-14T12:39:44", "granted": false, "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"}
+{"time": "2026-10-14T12:40:05", "granted": false, "reason": "impostor_kinematic_dynamics"}
+{"time": "2026-10-14T12:40:12", "granted": true, "reason": null}
+{"time": "2026-10-14T12:40:31", "granted": true, "reason": null}
+{"time": "2026-10-14T12:55:33", "granted": true, "reason": null}

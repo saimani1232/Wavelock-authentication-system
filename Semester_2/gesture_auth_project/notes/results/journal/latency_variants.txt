@@ -1,0 +1,2 @@
+current {'n': 125, 'median_ms': 314.0, 'p95_ms': 323.7, 'max_ms': 331.0}
+trim {'n': 125, 'median_ms': 313.5, 'p95_ms': 318.5, 'max_ms': 341.4}

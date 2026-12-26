@@ -1,0 +1,1698 @@
+{
+ "new/base": [
+  {
+   "rec": 1,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence"
+  },
+  {
+   "rec": 3,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  }
+ ],
+ "new/align": [
+  {
+   "rec": 1,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  }
+ ],
+ "new/trim": [
+  {
+   "rec": 1,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "transition_order_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  }
+ ],
+ "new/trimcode": [
+  {
+   "rec": 1,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "transition_order_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  }
+ ],
+ "lm/base": [
+  {
+   "rec": 1,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "late 0",
+   "granted": false,
+   "reason": "transition_order"
+  },
+  {
+   "rec": 2,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 3,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch"
+  },
+  {
+   "rec": 3,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "transition_order"
+  },
+  {
+   "rec": 3,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 3,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence"
+  },
+  {
+   "rec": 4,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 4,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "finger_state_and_segment_mismatch_and_low_confidence"
+  },
+  {
+   "rec": 5,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 5,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 5,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  }
+ ],
+ "lm/align": [
+  {
+   "rec": 1,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 1,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "late 0",
+   "granted": false,
+   "reason": "transition_order"
+  },
+  {
+   "rec": 2,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 3,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "transition_order"
+  },
+  {
+   "rec": 3,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 3,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 4,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 4,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "early 4",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 5,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 5,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  }
+ ],
+ "lm/trim": [
+  {
+   "rec": 1,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "early 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "early 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "transition_order"
+  },
+  {
+   "rec": 3,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "early 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "early 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "transition_order"
+  },
+  {
+   "rec": 4,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "early 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 5,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  }
+ ],
+ "lm/trimcode": [
+  {
+   "rec": 1,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "low_confidence"
+  },
+  {
+   "rec": 1,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "early 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 1,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 2,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "late 4",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 8",
+   "granted": false,
+   "reason": "impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 2,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "early 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 2,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 3,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "transition_order"
+  },
+  {
+   "rec": 3,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "early 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 3,
+   "shift": "early 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "late 12",
+   "granted": false,
+   "reason": "transition_order"
+  },
+  {
+   "rec": 4,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "early 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 4,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence"
+  },
+  {
+   "rec": 5,
+   "shift": "late 0",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 8",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "late 12",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "early 4",
+   "granted": true,
+   "reason": null
+  },
+  {
+   "rec": 5,
+   "shift": "early 8",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  },
+  {
+   "rec": 5,
+   "shift": "early 12",
+   "granted": false,
+   "reason": "distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics"
+  }
+ ]
+}

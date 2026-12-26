@@ -1,0 +1,34 @@
+========================================================================================
+  WAVELOCK MULTIMODAL BIOMETRIC BENCHMARK (N = 180 synthetic trials)
+========================================================================================
+Target User: 'lib' (5 templates)
+NOTE: synthetic faces/gestures; no liveness detection; wrist-path gate not exercised.
+
+Threat Scenario / Cohort             | Face cos    | Macro Only  | Hand Bio    | Face Only   | Multimodal 
+--------------------------------------------------------------------------------------------------------------
+1. Genuine User (Face + Gesture)     | 0.64-0.84   | 30/30 (100%) | 30/30 (100%) | 30/30 (100%) | 30/30 (100%)
+2. Zero-Effort Impostor              | -0.22-0.24   | 0/30 (0%)   | 0/30 (0%)   | 0/30 (0%)   | 0/30 (0%)  
+3. Shoulder-Surfer (Distinct Hand)   | -0.15-0.17   | 28/30 (93%) | 28/30 (93%) | 0/30 (0%)   | 0/30 (0%)  
+4. Similar Hand (Stranger Face)      | -0.16-0.20   | 18/30 (60%) | 18/30 (60%) | 0/30 (0%)   | 0/30 (0%)  
+5. 2D Photo + Copied Gesture         | 0.58-0.78   | 22/30 (73%) | 20/30 (67%) | 30/30 (100%) | 20/30 (67%)
+6. Sibling Look-alike Attack         | 0.41-0.52   | 16/30 (53%) | 16/30 (53%) | 0/30 (0%)   | 0/30 (0%)  
+==============================================================================================================
+
+  METRICS SUMMARY (180 trials, 150 impostor attempts):
+  Macro Gesture Only:
+    - False Rejection Rate (FRR):  0.0%
+    - False Acceptance Rate (FAR): 56.0%
+    - Half Total Error Rate (HTER): 28.0%
+  Gesture + Hand Biometrics:
+    - False Rejection Rate (FRR):  0.0%
+    - False Acceptance Rate (FAR): 54.7%
+    - Half Total Error Rate (HTER): 27.3%
+  Face Recognition Alone:
+    - False Rejection Rate (FRR):  0.0%
+    - False Acceptance Rate (FAR): 20.0%
+    - Half Total Error Rate (HTER): 10.0%
+  Full Multimodal Cascade:
+    - False Rejection Rate (FRR):  0.0%
+    - False Acceptance Rate (FAR): 13.3%
+    - Half Total Error Rate (HTER): 6.7%
+==============================================================================================================

@@ -1,0 +1,20 @@
+lib   base   late 0: 3/5  late 4: 4/5  late 8: 4/5  late 12: 4/5  early 4: 3/5  early 8: 3/5  early 12: 3/5
+        rejections: {'transition_order_and_low_confidence': 7, 'impostor_kinematic_dynamics': 4}
+lib   trimcode late 0: 4/5  late 4: 4/5  late 8: 4/5  late 12: 4/5  early 4: 4/5  early 8: 4/5  early 12: 4/5
+        rejections: {'transition_order_and_low_confidence': 7}
+res   base   late 0: 5/5  late 4: 4/5  late 8: 0/5  late 12: 0/5  early 4: 0/5  early 8: 0/5  early 12: 0/5
+        rejections: {'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence': 6, 'distance_and_transition_order_and_low_confidence': 5, 'finger_state_and_segment_mismatch_and_impostor_kinematic_dynamics': 4, 'impostor_kinematic_dynamics': 4}
+res   trimcode late 0: 5/5  late 4: 1/5  late 8: 2/5  late 12: 0/5  early 4: 1/5  early 8: 0/5  early 12: 0/5
+        rejections: {'transition_order': 9, 'impostor_kinematic_dynamics': 3, 'finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics': 2, 'finger_state_and_segment_mismatch_and_low_confidence': 2}
+saimani base   late 0: 4/5  late 4: 4/5  late 8: 1/5  late 12: 0/5  early 4: 3/5  early 8: 0/5  early 12: 0/5
+        rejections: {'impostor_kinematic_dynamics': 7, 'transition_order': 3, 'transition_order_and_low_confidence': 3, 'finger_state_and_segment_mismatch_and_low_confidence': 2}
+saimani trimcode late 0: 4/5  late 4: 4/5  late 8: 4/5  late 12: 4/5  early 4: 4/5  early 8: 3/5  early 12: 1/5
+        rejections: {'finger_state_and_segment_mismatch_and_low_confidence': 4, 'impostor_kinematic_dynamics': 4, 'finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics': 1, 'low_confidence_and_impostor_kinematic_dynamics': 1}
+test  base   late 0: 5/5  late 4: 3/5  late 8: 0/5  late 12: 0/5  early 4: 0/5  early 8: 0/5  early 12: 0/5
+        rejections: {'distance_and_transition_order_and_low_confidence': 7, 'low_confidence': 3, 'finger_state_and_segment_mismatch_and_low_confidence': 3, 'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics': 3}
+test  trimcode late 0: 4/5  late 4: 3/5  late 8: 5/5  late 12: 3/5  early 4: 5/5  early 8: 1/5  early 12: 0/5
+        rejections: {'transition_order': 4, 'low_confidence_and_impostor_kinematic_dynamics': 3, 'finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics': 2, 'transition_order_and_low_confidence': 2}
+umesh base   late 0: 5/5  late 4: 5/5  late 8: 0/5  late 12: 0/5  early 4: 2/5  early 8: 0/5  early 12: 0/5
+        rejections: {'distance_and_transition_order_and_low_confidence': 10, 'impostor_kinematic_dynamics': 5, 'finger_state_and_segment_mismatch_and_low_confidence_and_impostor_kinematic_dynamics': 3, 'transition_order': 3}
+umesh trimcode late 0: 5/5  late 4: 5/5  late 8: 5/5  late 12: 5/5  early 4: 5/5  early 8: 0/5  early 12: 0/5
+        rejections: {'low_confidence': 5, 'impostor_kinematic_dynamics': 3, 'low_confidence_and_impostor_kinematic_dynamics': 2}

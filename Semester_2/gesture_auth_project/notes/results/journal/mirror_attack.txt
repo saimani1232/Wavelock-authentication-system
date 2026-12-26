@@ -1,0 +1,2 @@
+mirrored own recordings accepted: 0/25
+rejection reasons: {'distance': 13, 'distance_and_low_confidence': 12}

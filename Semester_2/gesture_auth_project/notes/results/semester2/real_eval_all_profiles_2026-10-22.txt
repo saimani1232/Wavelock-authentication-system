@@ -1,0 +1,65 @@
+MEASURED on real enrolment recordings (same session, face stage off, zero-effort impostors only).
+Users: lib, lm, new, res, saimani, sas, test, ui, umesh   (only lib, res, saimani, test, umesh are confirmed to be different people)
+
+=== variant: current
+layer                             genuine accepted                  zero-effort impostor accepted
+DTW only (AirAuth-style)           45/45  100.0 %  [92.1, 100.0]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates                      42/45   93.3 %  [81.7,  98.6]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates + hand anatomy       42/45   93.3 %  [81.7,  98.6]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates + kinematics         41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+full gesture decision (WaveLock)   41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+DTW-KNN, k=3 (Shin et al. 2022)    45/45  100.0 %  [92.1, 100.0]      0/360   0.0 %  [ 0.0,   1.0]
+EER: fused gesture score 0.0 %, DTW ratio 0.0 % (reference only)
+genuine rejections by failing check: {'transition_order': 3, 'low_confidence': 1, 'impostor_kinematic_dynamics': 1}
+  lib       genuine   3/5    60.0 %  [14.7,  94.7]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  lm        genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  new       genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  res       genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  saimani   genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  sas       genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  test      genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  ui        genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  umesh     genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+
+=== variant: trim
+layer                             genuine accepted                  zero-effort impostor accepted
+DTW only (AirAuth-style)           45/45  100.0 %  [92.1, 100.0]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates                      41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates + hand anatomy       41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates + kinematics         41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+full gesture decision (WaveLock)   41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+DTW-KNN, k=3 (Shin et al. 2022)    45/45  100.0 %  [92.1, 100.0]      0/360   0.0 %  [ 0.0,   1.0]
+EER: fused gesture score 0.0 %, DTW ratio 0.0 % (reference only)
+genuine rejections by failing check: {'transition_order': 3, 'low_confidence': 2, 'finger_state': 1, 'segment_mismatch': 1}
+  lib       genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  lm        genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  new       genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  res       genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  saimani   genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  sas       genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  test      genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  ui        genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  umesh     genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+
+=== variant: trim_relaxed
+layer                             genuine accepted                  zero-effort impostor accepted
+DTW only (AirAuth-style)           45/45  100.0 %  [92.1, 100.0]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates                      41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates + hand anatomy       41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+gesture gates + kinematics         41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+full gesture decision (WaveLock)   41/45   91.1 %  [78.8,  97.5]      0/360   0.0 %  [ 0.0,   1.0]
+DTW-KNN, k=3 (Shin et al. 2022)    45/45  100.0 %  [92.1, 100.0]      0/360   0.0 %  [ 0.0,   1.0]
+EER: fused gesture score 0.0 %, DTW ratio 0.0 % (reference only)
+genuine rejections by failing check: {'transition_order': 3, 'low_confidence': 2, 'finger_state': 1, 'segment_mismatch': 1}
+  lib       genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  lm        genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  new       genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  res       genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  saimani   genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  sas       genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  test      genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  ui        genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+  umesh     genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/40    0.0 %  [ 0.0,   8.8]
+
+written: notes/results/semester2/real_eval_all_profiles_2026-10-22.json
+exit 0

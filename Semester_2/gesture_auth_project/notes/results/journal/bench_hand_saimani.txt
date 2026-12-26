@@ -1,0 +1,44 @@
+======================================================================
+  WAVELOCK BIOMETRIC SECURITY BENCHMARK (CORRECTED)
+======================================================================
+NOTE: all cohorts are synthetic perturbations of the enrolled templates;
+      the wrist-path gate is not exercised. Validate with real users.
+Target User: 'saimani' (5 templates)
+Calibrated Tolerances: Hand Anatomy = +/-14.1%, Kinematics = +/-53.1%
+Anthro baseline: [0.6042, 1.0724, 0.8295, 1.0391, 0.5083]
+
+FIXES APPLIED:
+  1. face_match=None (disables face soft-consensus override)
+  2. Impostor generators perturb ALL anthropometric landmarks
+  3. Genuine noise reduced to sigma=0.005 (realistic C270 jitter)
+  4. Per-attack rates with 95% Clopper-Pearson intervals (no pooled FAR)
+  5. Similar-hand pause frozen after the noise (survives)
+  6. Genuine probes checked against held-out profiles (leave-one-out)
+  7. Copied-gesture cohorts = PERFECT-REPLAY attacker (exact enrolled motion)
+
+Generating 5 Evaluation Cohorts (30 trials each = 150 total)...
+
+================================================================================================================
+Cohort (SIMULATED)                     | Macro Only             | + Anatomy              | Full (gesture+hand)   
+----------------------------------------------------------------------------------------------------------------
+1. Genuine User Variations             | 27/30 (90%, CI 73-98)  | 27/30 (90%, CI 73-98)  | 25/30 (83%, CI 65-94) 
+2. Zero-Effort Impostors               | 0/30 (0%, CI 0-12)     | 0/30 (0%, CI 0-12)     | 0/30 (0%, CI 0-12)    
+3. Perfect replay, distinct hand       | 17/30 (57%, CI 37-75)  | 14/30 (47%, CI 28-66)  | 14/30 (47%, CI 28-66) 
+4. Perfect replay, similar hand        | 30/30 (100%, CI 88-100) | 30/30 (100%, CI 88-100) | 15/30 (50%, CI 31-69) 
+5. Perfect replay, jerky / hesitant    | 30/30 (100%, CI 88-100) | 30/30 (100%, CI 88-100) | 3/30 (10%, CI 2-27)   
+================================================================================================================
+
+  ACCEPTANCE RATES PER ATTACK (SIMULATED; each attack reported separately):
+  Genuine false rejection rate (held-out probes), full system: 5/30 (17%, CI 6-35)
+  2. Zero-Effort Impostors               accepted (full): 0/30 (0%, CI 0-12)
+  3. Perfect replay, distinct hand       accepted (full): 14/30 (47%, CI 28-66)
+  4. Perfect replay, similar hand        accepted (full): 15/30 (50%, CI 31-69)
+  5. Perfect replay, jerky / hesitant    accepted (full): 3/30 (10%, CI 2-27)
+  Perfect replay = the attacker reproduces the enrolled motion exactly; a
+  human observer is weaker. Validate with evaluate_real_recordings.py.
+
+  Common failure reasons per impostor cohort:
+    2. Zero-Effort Impostors: {'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 3, 'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology': 2}
+    3. Perfect replay, distinct hand: {'distance_and_low_confidence_and_impostor_hand_morphology': 2, 'low_confidence_and_impostor_hand_morphology': 2, 'impostor_hand_morphology': 1}
+    4. Perfect replay, similar hand: {'impostor_kinematic_dynamics': 5}
+    5. Perfect replay, jerky / hesitant: {'impostor_kinematic_dynamics': 5}

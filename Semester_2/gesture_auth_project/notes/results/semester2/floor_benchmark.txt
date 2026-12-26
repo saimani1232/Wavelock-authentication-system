@@ -1,0 +1,96 @@
+===== res  floor 2.0 =====
+ACCEPTANCE RATES PER ATTACK (SIMULATED; each attack reported separately):
+  Genuine false rejection rate (held-out probes), full system: 6/30 (20%, CI 8-39)
+  2. Zero-Effort Impostors               accepted (full): 0/30 (0%, CI 0-12)
+  3. Perfect replay, distinct hand       accepted (full): 6/30 (20%, CI 8-39)
+  4. Perfect replay, similar hand        accepted (full): 30/30 (100%, CI 88-100)
+  5. Perfect replay, jerky / hesitant    accepted (full): 0/30 (0%, CI 0-12)
+  Perfect replay = the attacker reproduces the enrolled motion exactly; a
+  human observer is weaker. Validate with evaluate_real_recordings.py.
+
+  Common failure reasons per impostor cohort:
+    2. Zero-Effort Impostors: {'distance_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 1, 'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 2, 'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology': 2}
+    3. Perfect replay, distinct hand: {'distance_and_impostor_hand_morphology': 1, 'distance_and_low_confidence_and_impostor_hand_morphology': 2, 'distance_and_low_confidence': 2}
+    4. Perfect replay, similar hand: {}
+    5. Perfect replay, jerky / hesitant: {'impostor_kinematic_dynamics': 5}
+
+===== res  floor 1.5 =====
+ACCEPTANCE RATES PER ATTACK (SIMULATED; each attack reported separately):
+  Genuine false rejection rate (held-out probes), full system: 6/30 (20%, CI 8-39)
+  2. Zero-Effort Impostors               accepted (full): 0/30 (0%, CI 0-12)
+  3. Perfect replay, distinct hand       accepted (full): 0/30 (0%, CI 0-12)
+  4. Perfect replay, similar hand        accepted (full): 30/30 (100%, CI 88-100)
+  5. Perfect replay, jerky / hesitant    accepted (full): 0/30 (0%, CI 0-12)
+  Perfect replay = the attacker reproduces the enrolled motion exactly; a
+  human observer is weaker. Validate with evaluate_real_recordings.py.
+
+  Common failure reasons per impostor cohort:
+    2. Zero-Effort Impostors: {'distance_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 1, 'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 2, 'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology': 2}
+    3. Perfect replay, distinct hand: {'distance_and_impostor_hand_morphology': 1, 'distance_and_low_confidence_and_impostor_hand_morphology': 2, 'distance_and_low_confidence': 2}
+    4. Perfect replay, similar hand: {}
+    5. Perfect replay, jerky / hesitant: {'impostor_kinematic_dynamics': 5}
+
+===== lm  floor 2.0 =====
+ACCEPTANCE RATES PER ATTACK (SIMULATED; each attack reported separately):
+  Genuine false rejection rate (held-out probes), full system: 2/30 (7%, CI 1-22)
+  2. Zero-Effort Impostors               accepted (full): 0/30 (0%, CI 0-12)
+  3. Perfect replay, distinct hand       accepted (full): 3/30 (10%, CI 2-27)
+  4. Perfect replay, similar hand        accepted (full): 19/30 (63%, CI 44-80)
+  5. Perfect replay, jerky / hesitant    accepted (full): 0/30 (0%, CI 0-12)
+  Perfect replay = the attacker reproduces the enrolled motion exactly; a
+  human observer is weaker. Validate with evaluate_real_recordings.py.
+
+  Common failure reasons per impostor cohort:
+    2. Zero-Effort Impostors: {'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 5}
+    3. Perfect replay, distinct hand: {'distance_and_impostor_hand_morphology': 1, 'distance_and_low_confidence_and_impostor_hand_morphology': 2, 'distance_and_low_confidence': 2}
+    4. Perfect replay, similar hand: {'low_confidence_and_impostor_kinematic_dynamics': 1, 'impostor_kinematic_dynamics': 4}
+    5. Perfect replay, jerky / hesitant: {'impostor_kinematic_dynamics': 5}
+
+===== lm  floor 1.5 =====
+ACCEPTANCE RATES PER ATTACK (SIMULATED; each attack reported separately):
+  Genuine false rejection rate (held-out probes), full system: 8/30 (27%, CI 12-46)
+  2. Zero-Effort Impostors               accepted (full): 0/30 (0%, CI 0-12)
+  3. Perfect replay, distinct hand       accepted (full): 0/30 (0%, CI 0-12)
+  4. Perfect replay, similar hand        accepted (full): 19/30 (63%, CI 44-80)
+  5. Perfect replay, jerky / hesitant    accepted (full): 0/30 (0%, CI 0-12)
+  Perfect replay = the attacker reproduces the enrolled motion exactly; a
+  human observer is weaker. Validate with evaluate_real_recordings.py.
+
+  Common failure reasons per impostor cohort:
+    2. Zero-Effort Impostors: {'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 5}
+    3. Perfect replay, distinct hand: {'distance_and_impostor_hand_morphology': 1, 'distance_and_low_confidence_and_impostor_hand_morphology': 2, 'distance_and_low_confidence': 2}
+    4. Perfect replay, similar hand: {'distance_and_low_confidence_and_impostor_kinematic_dynamics': 1, 'impostor_kinematic_dynamics': 3, 'low_confidence_and_impostor_kinematic_dynamics': 1}
+    5. Perfect replay, jerky / hesitant: {'impostor_kinematic_dynamics': 5}
+
+===== ui  floor 2.0 =====
+ACCEPTANCE RATES PER ATTACK (SIMULATED; each attack reported separately):
+  Genuine false rejection rate (held-out probes), full system: 4/30 (13%, CI 4-31)
+  2. Zero-Effort Impostors               accepted (full): 0/30 (0%, CI 0-12)
+  3. Perfect replay, distinct hand       accepted (full): 5/30 (17%, CI 6-35)
+  4. Perfect replay, similar hand        accepted (full): 24/30 (80%, CI 61-92)
+  5. Perfect replay, jerky / hesitant    accepted (full): 0/30 (0%, CI 0-12)
+  Perfect replay = the attacker reproduces the enrolled motion exactly; a
+  human observer is weaker. Validate with evaluate_real_recordings.py.
+
+  Common failure reasons per impostor cohort:
+    2. Zero-Effort Impostors: {'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 5}
+    3. Perfect replay, distinct hand: {'distance_and_low_confidence_and_impostor_hand_morphology': 3, 'distance_and_transition_order_and_low_confidence': 2}
+    4. Perfect replay, similar hand: {'transition_order': 3, 'impostor_kinematic_dynamics': 1, 'transition_order_and_low_confidence_and_impostor_kinematic_dynamics': 1}
+    5. Perfect replay, jerky / hesitant: {'impostor_kinematic_dynamics': 5}
+
+===== ui  floor 1.5 =====
+ACCEPTANCE RATES PER ATTACK (SIMULATED; each attack reported separately):
+  Genuine false rejection rate (held-out probes), full system: 4/30 (13%, CI 4-31)
+  2. Zero-Effort Impostors               accepted (full): 0/30 (0%, CI 0-12)
+  3. Perfect replay, distinct hand       accepted (full): 0/30 (0%, CI 0-12)
+  4. Perfect replay, similar hand        accepted (full): 24/30 (80%, CI 61-92)
+  5. Perfect replay, jerky / hesitant    accepted (full): 0/30 (0%, CI 0-12)
+  Perfect replay = the attacker reproduces the enrolled motion exactly; a
+  human observer is weaker. Validate with evaluate_real_recordings.py.
+
+  Common failure reasons per impostor cohort:
+    2. Zero-Effort Impostors: {'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 5}
+    3. Perfect replay, distinct hand: {'distance_and_low_confidence_and_impostor_hand_morphology': 3, 'distance_and_transition_order_and_low_confidence': 2}
+    4. Perfect replay, similar hand: {'transition_order': 3, 'impostor_kinematic_dynamics': 1, 'distance_and_transition_order_and_low_confidence_and_impostor_kinematic_dynamics': 1}
+    5. Perfect replay, jerky / hesitant: {'impostor_kinematic_dynamics': 5}
+

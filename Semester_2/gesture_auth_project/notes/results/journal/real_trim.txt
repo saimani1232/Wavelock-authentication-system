@@ -1,0 +1,20 @@
+MEASURED on real enrolment recordings (same session, face stage off, zero-effort impostors only).
+Users: lib, res, saimani, test, umesh
+
+=== variant: trim
+layer                             genuine accepted                  zero-effort impostor accepted
+DTW only (AirAuth-style)           25/25  100.0 %  [86.3, 100.0]      0/100   0.0 %  [ 0.0,   3.6]
+gesture gates                      22/25   88.0 %  [68.8,  97.5]      0/100   0.0 %  [ 0.0,   3.6]
+gesture gates + hand anatomy       22/25   88.0 %  [68.8,  97.5]      0/100   0.0 %  [ 0.0,   3.6]
+gesture gates + kinematics         22/25   88.0 %  [68.8,  97.5]      0/100   0.0 %  [ 0.0,   3.6]
+full gesture decision (WaveLock)   22/25   88.0 %  [68.8,  97.5]      0/100   0.0 %  [ 0.0,   3.6]
+DTW-KNN, k=3 (Shin et al. 2022)    25/25  100.0 %  [86.3, 100.0]      0/100   0.0 %  [ 0.0,   3.6]
+EER: fused gesture score 0.0 %, DTW ratio 0.0 % (reference only)
+genuine rejections by failing check: {'transition_order': 2, 'low_confidence': 2, 'finger_state': 1, 'segment_mismatch': 1}
+  lib       genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/20    0.0 %  [ 0.0,  16.8]
+  res       genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/20    0.0 %  [ 0.0,  16.8]
+  saimani   genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/20    0.0 %  [ 0.0,  16.8]
+  test      genuine   4/5    80.0 %  [28.4,  99.5]   impostor   0/20    0.0 %  [ 0.0,  16.8]
+  umesh     genuine   5/5   100.0 %  [47.8, 100.0]   impostor   0/20    0.0 %  [ 0.0,  16.8]
+
+written: notes/results/journal/real_trim.json

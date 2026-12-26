@@ -1,0 +1,215 @@
+{
+ "granted": 0,
+ "trials": [
+  {
+   "user": "lib",
+   "recording": 1,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "lib",
+   "recording": 2,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "lib",
+   "recording": 3,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "lib",
+   "recording": 4,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "lib",
+   "recording": 5,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "lm",
+   "recording": 1,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "lm",
+   "recording": 2,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "lm",
+   "recording": 3,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "lm",
+   "recording": 4,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "lm",
+   "recording": 5,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "res",
+   "recording": 1,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "res",
+   "recording": 2,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "res",
+   "recording": 3,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "res",
+   "recording": 4,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "res",
+   "recording": 5,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "saimani",
+   "recording": 1,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "saimani",
+   "recording": 2,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "saimani",
+   "recording": 3,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "saimani",
+   "recording": 4,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "saimani",
+   "recording": 5,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "test",
+   "recording": 1,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "test",
+   "recording": 2,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "test",
+   "recording": 3,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "test",
+   "recording": 4,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "test",
+   "recording": 5,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "ui",
+   "recording": 1,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "ui",
+   "recording": 2,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "ui",
+   "recording": 3,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "ui",
+   "recording": 4,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "ui",
+   "recording": 5,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "umesh",
+   "recording": 1,
+   "granted": false,
+   "reason": "distance"
+  },
+  {
+   "user": "umesh",
+   "recording": 2,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "umesh",
+   "recording": 3,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "umesh",
+   "recording": 4,
+   "granted": false,
+   "reason": "distance_and_low_confidence"
+  },
+  {
+   "user": "umesh",
+   "recording": 5,
+   "granted": false,
+   "reason": "distance"
+  }
+ ]
+}

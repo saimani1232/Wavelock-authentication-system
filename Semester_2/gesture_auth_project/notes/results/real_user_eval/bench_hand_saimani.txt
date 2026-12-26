@@ -1,0 +1,47 @@
+======================================================================
+  WAVELOCK BIOMETRIC SECURITY BENCHMARK (CORRECTED)
+======================================================================
+NOTE: all cohorts are synthetic perturbations of the enrolled templates;
+      the wrist-path gate is not exercised. Validate with real users.
+Target User: 'saimani' (5 templates)
+Calibrated Tolerances: Hand Anatomy = +/-14.1%, Kinematics = +/-53.1%
+Anthro baseline: [0.6042, 1.0724, 0.8295, 1.0391, 0.5083]
+
+FIXES APPLIED:
+  1. face_match=None (disables face soft-consensus override)
+  2. Impostor generators perturb ALL anthropometric landmarks
+  3. Genuine noise reduced to sigma=0.005 (realistic C270 jitter)
+
+Generating 5 Evaluation Cohorts (30 trials each = 150 total)...
+
+===========================================================================
+Cohort / Test Scenario                 | Macro Only   | + Anatomy    | Full M-Modal
+---------------------------------------------------------------------------
+1. Genuine User Variations             | 30/30 (100%) | 30/30 (100%) | 30/30 (100%)
+2. Zero-Effort Impostors               | 0/30 (0%)    | 0/30 (0%)    | 0/30 (0%)   
+3. Shoulder-Surfers (Distinct Hands)   | 17/30 (57%)  | 14/30 (47%)  | 14/30 (47%) 
+4. Shoulder-Surfers (Similar Hands)    | 30/30 (100%) | 30/30 (100%) | 27/30 (90%) 
+5. Shoulder-Surfers (Jerky / Hesitant) | 30/30 (100%) | 30/30 (100%) | 3/30 (10%)  
+===========================================================================
+
+  EMPIRICAL METRICS SUMMARY (150 Trials, 120 Impostor Attempts):
+===========================================================================
+  Configuration 1 [Macro Gates Only]:
+    - False Rejection Rate (FRR): 0.0%
+    - False Acceptance Rate (FAR): 64.2%
+
+  Configuration 2 [Macro + Hand Anatomy]:
+    - False Rejection Rate (FRR): 0.0%
+    - False Acceptance Rate (FAR): 61.7%
+
+  Configuration 3 [Full Multi-Modal: Macro + Anatomy + Kinematics]:
+    - False Rejection Rate (FRR): 0.0%
+    - False Acceptance Rate (FAR): 36.7%
+    - Half Total Error Rate (HTER): 18.3%
+===========================================================================
+
+  Common failure reasons per impostor cohort:
+    2. Zero-Effort Impostors: {'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology_and_impostor_kinematic_dynamics': 3, 'distance_and_finger_state_and_segment_mismatch_and_transition_order_and_low_confidence_and_impostor_hand_morphology': 2}
+    3. Shoulder-Surfers (Distinct Hands): {'distance_and_low_confidence_and_impostor_hand_morphology': 2, 'low_confidence_and_impostor_hand_morphology': 2, 'impostor_hand_morphology': 1}
+    4. Shoulder-Surfers (Similar Hands): {'impostor_kinematic_dynamics': 3}
+    5. Shoulder-Surfers (Jerky / Hesitant): {'impostor_kinematic_dynamics': 5}
