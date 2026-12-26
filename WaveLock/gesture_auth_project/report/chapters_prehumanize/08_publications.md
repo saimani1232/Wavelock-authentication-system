@@ -1,0 +1,1 @@
+1. K. S. L. Prasanna, M. Sai Mani, D. Srikar Rao, R. Gautama and K. Vedhamsh, "WaveLock: Multilayer gesture authentication using hand anthropometrics and neuromotor kinematics," manuscript (6 pages), Amrita School of Computing, Amaravati. Status: submitted to a conference.
