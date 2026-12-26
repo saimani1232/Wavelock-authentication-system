@@ -1,0 +1,27 @@
+========================================================================================
+  WAVELOCK MULTIMODAL BIOMETRIC BENCHMARK (N = 180 synthetic trials)
+========================================================================================
+Target User: 'saimani' (5 templates)
+NOTE: SIMULATED faces (assumed cosines) and gestures; copied gestures = perfect replay;
+      liveness challenges and the wrist-path gate are not exercised.
+
+Cohort (SIMULATED)                 | Face cos    | Macro Only           | Hand Bio             | Face Only            | Multimodal          
+--------------------------------------------------------------------------------------------------------------------------------------------
+1. Genuine User (Face + Gesture)   |  0.64-0.84 | 28/30 (93%, CI 78-99) | 25/30 (83%, CI 65-94) | 30/30 (100%, CI 88-100) | 25/30 (83%, CI 65-94)
+2. Zero-Effort Impostor            | -0.22-0.24 | 0/30 (0%, CI 0-12)   | 0/30 (0%, CI 0-12)   | 0/30 (0%, CI 0-12)   | 0/30 (0%, CI 0-12)  
+3. Perfect replay, distinct hand   | -0.15-0.17 | 24/30 (80%, CI 61-92) | 14/30 (47%, CI 28-66) | 0/30 (0%, CI 0-12)   | 0/30 (0%, CI 0-12)  
+4. Perfect replay, similar hand    | -0.16-0.20 | 30/30 (100%, CI 88-100) | 16/30 (53%, CI 34-72) | 0/30 (0%, CI 0-12)   | 0/30 (0%, CI 0-12)  
+5. Photo + perfect replay          |  0.58-0.78 | 18/30 (60%, CI 41-77) | 16/30 (53%, CI 34-72) | 30/30 (100%, CI 88-100) | 16/30 (53%, CI 34-72)
+6. Look-alike + perfect replay     |  0.41-0.52 | 30/30 (100%, CI 88-100) | 19/30 (63%, CI 44-80) | 0/30 (0%, CI 0-12)   | 0/30 (0%, CI 0-12)  
+============================================================================================================================================
+
+  ACCEPTANCE RATES PER ATTACK (SIMULATED; each attack reported separately):
+  Genuine false rejection rate (held-out probes), multimodal: 5/30 (17%, CI 6-35)
+  2. Zero-Effort Impostor            accepted (multimodal): 0/30 (0%, CI 0-12)
+  3. Perfect replay, distinct hand   accepted (multimodal): 0/30 (0%, CI 0-12)
+  4. Perfect replay, similar hand    accepted (multimodal): 0/30 (0%, CI 0-12)
+  5. Photo + perfect replay          accepted (multimodal): 16/30 (53%, CI 34-72)
+  6. Look-alike + perfect replay     accepted (multimodal): 0/30 (0%, CI 0-12)
+  Face cosines are assumed; copied gestures are a perfect replay. Validate with
+  evaluate_real_recordings.py (real recordings, zero-effort impostors).
+============================================================================================================================================

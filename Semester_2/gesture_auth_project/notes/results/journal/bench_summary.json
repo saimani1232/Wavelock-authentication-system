@@ -1,0 +1,282 @@
+{
+ "hand": {
+  "1. Genuine User Variations": {
+   "columns": [
+    "gates",
+    "+anatomy",
+    "full"
+   ],
+   "accepted": [
+    129,
+    129,
+    126
+   ],
+   "n": 150,
+   "ci95_last": [
+    77.1,
+    89.5
+   ],
+   "per_user_last": {
+    "lib": 24,
+    "res": 24,
+    "saimani": 25,
+    "test": 25,
+    "umesh": 28
+   }
+  },
+  "2. Zero-Effort Impostors": {
+   "columns": [
+    "gates",
+    "+anatomy",
+    "full"
+   ],
+   "accepted": [
+    0,
+    0,
+    0
+   ],
+   "n": 150,
+   "ci95_last": [
+    0.0,
+    2.4
+   ],
+   "per_user_last": {
+    "lib": 0,
+    "res": 0,
+    "saimani": 0,
+    "test": 0,
+    "umesh": 0
+   }
+  },
+  "3. Perfect replay, distinct hand": {
+   "columns": [
+    "gates",
+    "+anatomy",
+    "full"
+   ],
+   "accepted": [
+    56,
+    51,
+    51
+   ],
+   "n": 150,
+   "ci95_last": [
+    26.5,
+    42.2
+   ],
+   "per_user_last": {
+    "lib": 22,
+    "res": 6,
+    "saimani": 14,
+    "test": 4,
+    "umesh": 5
+   }
+  },
+  "4. Perfect replay, similar hand": {
+   "columns": [
+    "gates",
+    "+anatomy",
+    "full"
+   ],
+   "accepted": [
+    128,
+    128,
+    95
+   ],
+   "n": 150,
+   "ci95_last": [
+    55.1,
+    71.0
+   ],
+   "per_user_last": {
+    "lib": 8,
+    "res": 30,
+    "saimani": 15,
+    "test": 24,
+    "umesh": 18
+   }
+  },
+  "5. Perfect replay, jerky / hesitant": {
+   "columns": [
+    "gates",
+    "+anatomy",
+    "full"
+   ],
+   "accepted": [
+    132,
+    132,
+    12
+   ],
+   "n": 150,
+   "ci95_last": [
+    4.2,
+    13.6
+   ],
+   "per_user_last": {
+    "lib": 7,
+    "res": 0,
+    "saimani": 3,
+    "test": 0,
+    "umesh": 2
+   }
+  }
+ },
+ "multi": {
+  "1. Genuine User (Face + Gesture)": {
+   "columns": [
+    "gesture gates",
+    "gesture+hand",
+    "face only",
+    "full"
+   ],
+   "accepted": [
+    127,
+    122,
+    150,
+    122
+   ],
+   "n": 150,
+   "ci95_last": [
+    74.2,
+    87.2
+   ],
+   "per_user_last": {
+    "lib": 24,
+    "res": 28,
+    "saimani": 25,
+    "test": 18,
+    "umesh": 27
+   }
+  },
+  "2. Zero-Effort Impostor": {
+   "columns": [
+    "gesture gates",
+    "gesture+hand",
+    "face only",
+    "full"
+   ],
+   "accepted": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 150,
+   "ci95_last": [
+    0.0,
+    2.4
+   ],
+   "per_user_last": {
+    "lib": 0,
+    "res": 0,
+    "saimani": 0,
+    "test": 0,
+    "umesh": 0
+   }
+  },
+  "3. Perfect replay, distinct hand": {
+   "columns": [
+    "gesture gates",
+    "gesture+hand",
+    "face only",
+    "full"
+   ],
+   "accepted": [
+    74,
+    64,
+    0,
+    0
+   ],
+   "n": 150,
+   "ci95_last": [
+    0.0,
+    2.4
+   ],
+   "per_user_last": {
+    "lib": 0,
+    "res": 0,
+    "saimani": 0,
+    "test": 0,
+    "umesh": 0
+   }
+  },
+  "4. Perfect replay, similar hand": {
+   "columns": [
+    "gesture gates",
+    "gesture+hand",
+    "face only",
+    "full"
+   ],
+   "accepted": [
+    133,
+    90,
+    0,
+    0
+   ],
+   "n": 150,
+   "ci95_last": [
+    0.0,
+    2.4
+   ],
+   "per_user_last": {
+    "lib": 0,
+    "res": 0,
+    "saimani": 0,
+    "test": 0,
+    "umesh": 0
+   }
+  },
+  "5. Photo + perfect replay": {
+   "columns": [
+    "gesture gates",
+    "gesture+hand",
+    "face only",
+    "full"
+   ],
+   "accepted": [
+    60,
+    56,
+    150,
+    56
+   ],
+   "n": 150,
+   "ci95_last": [
+    29.6,
+    45.6
+   ],
+   "per_user_last": {
+    "lib": 20,
+    "res": 9,
+    "saimani": 16,
+    "test": 5,
+    "umesh": 6
+   }
+  },
+  "6. Look-alike + perfect replay": {
+   "columns": [
+    "gesture gates",
+    "gesture+hand",
+    "face only",
+    "full"
+   ],
+   "accepted": [
+    131,
+    101,
+    0,
+    0
+   ],
+   "n": 150,
+   "ci95_last": [
+    0.0,
+    2.4
+   ],
+   "per_user_last": {
+    "lib": 0,
+    "res": 0,
+    "saimani": 0,
+    "test": 0,
+    "umesh": 0
+   }
+  }
+ }
+}

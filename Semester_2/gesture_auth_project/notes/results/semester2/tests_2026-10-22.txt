@@ -1,0 +1,254 @@
+=== test runs 2026-10-22, commit e8bf108, Python 3.12.4
+=== python test_wavelock.py
+PASS  test_usernames
+PASS  test_registration_roundtrip_and_listing
+PASS  test_genuine_accepted
+PASS  test_wrong_finger_order_rejected
+PASS  test_trajectory_gate
+PASS  test_dtw_gate_is_enforced
+PASS  test_face_reasons_and_soft_consensus
+PASS  test_face_classification_tiers
+PASS  test_kinematic_frame_rate_stability
+PASS  test_legacy_profile_still_works
+PASS  test_smoothed_profile_requires_live_sequence
+PASS  test_face_preserved_and_replaced
+PASS  test_failed_save_keeps_old_profile
+PASS  test_corrupted_config_is_reported_not_overwritten
+PASS  test_template_aging_keeps_everything_aligned
+PASS  test_template_aging_anchor_and_log
+PASS  test_temporal_trim
+PASS  test_check_level
+PASS  test_signin_never_writes_config
+PASS  test_evaluation_scripts_run
+PASS  test_ui_evaluate_attempt_and_dashboard
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1792645570.927285    6800 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1792645570.969013   27760 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+PASS  test_models_and_mediapipe_load
+PASS  test_face_file_missing_or_corrupt_refuses_login
+PASS  test_aspect_pose_method_makes_anatomy_rotation_stable
+PASS  test_face_needs_majority_of_sampled_frames
+PASS  test_registration_restarts_instead_of_accepting_outlier
+PASS  test_attempt_lockout
+PASS  test_normal_mode_hides_scores
+PASS  test_migration_rebuilds_profile_and_keeps_face
+PASS  test_real_recording_evaluation_tool
+PASS  test_owner_verification_window
+PASS  test_liveness_challenge_logic
+PASS  test_desktop_signin_with_liveness
+PASS  test_encrypted_template_storage
+PASS  test_face_enrolment_combination
+
+35/35 passed
+exit 0
+=== python test_web_backend.py
+        Ready for sample 2/5.
+
+  --- Sample 2/5 --- Press [R] when ready ---
+        ? Sample 2 Accepted (insufficient reference data for quality check).
+        Ready for sample 3/5.
+
+  --- Sample 3/5 --- Press [R] when ready ---
+        ? Sample 3 Accepted: avg distance 1.110 within limit 1.656.
+        Ready for sample 4/5.
+
+  --- Sample 4/5 --- Press [R] when ready ---
+        ? Sample 4 Accepted: avg distance 1.146 within limit 1.630.
+        Ready for sample 5/5.
+
+  --- Sample 5/5 --- Press [R] when ready ---
+        ? Sample 5 Accepted: avg distance 1.076 within limit 1.614.
+PASS  test_check_level_api  (29.2s)
+  --- Sample 1/5 --- Press [R] when ready ---
+        ? Sample 1 Accepted (insufficient reference data for quality check).
+        Ready for sample 2/5.
+
+  --- Sample 2/5 --- Press [R] when ready ---
+        ? Sample 2 Accepted (insufficient reference data for quality check).
+        Ready for sample 3/5.
+
+  --- Sample 3/5 --- Press [R] when ready ---
+        ? Sample 3 Accepted: avg distance 1.075 within limit 1.569.
+        Ready for sample 4/5.
+
+  --- Sample 4/5 --- Press [R] when ready ---
+        ? Sample 4 Accepted: avg distance 1.113 within limit 1.544.
+        Ready for sample 5/5.
+
+  --- Sample 5/5 --- Press [R] when ready ---
+        ? Sample 5 Accepted: avg distance 1.070 within limit 1.556.
+PASS  test_liveness_challenge_flow  (39.0s)
+PASS  test_status_reports_brightness_for_lighting_hint  (1.7s)
+PASS  test_stream_delivers_jpeg_frames  (1.2s)
+
+15/15 passed
+exit 0
+=== python mobile/tests/test_mobile_core.py
+PASS  cv2 / dtaidistance resolve to the mobile stand-ins
+PASS  gesture_compare uses the NumPy DTW stand-in
+PASS  errors come back as __error__ with the service's code
+PASS  reg_begin normalises the name like the web app
+PASS  quality gate: same accept / reject and messages
+PASS  registration report identical to the desktop
+PASS  saved config.json identical (thresholds, trim, kinematics)
+PASS  sign-in 'genuine' identical to the desktop (granted=True)
+PASS  sign-in 'genuine_late' identical to the desktop (granted=True)
+PASS  sign-in 'wrong_order' identical to the desktop (granted=False)
+PASS  reference sanity: genuine granted, wrong finger order denied
+PASS  after the sign-ins: same template aging (anchor, log, recalibration)
+PASS  users() identical
+PASS  five failures lock the account
+PASS  challenge: holding the requested fingers completes the step
+PASS  challenge: five fingers never answer a request for 1-4
+PASS  challenge times out like the desktop
+PASS  liveness failure payload
+PASS  face enrolment: consistent frames accepted, mixed refused
+PASS  registration with a face anchor
+PASS  face frames sampled like the desktop
+PASS  own face + gesture granted
+PASS  another face denied (impostor_face_identity)
+PASS  no face denied (no_face_detected)
+PASS  liveness bound to the enrolled face
+PASS  owner sign-in required to replace
+PASS  owner sign-in required for a face
+ALL PASSED
+exit 0
+=== python test_web_ui_e2e.py <shots>
+  --- Sample 1/5 --- Press [R] when ready ---
+        ? Sample 1 Accepted (insufficient reference data for quality check).
+        Ready for sample 2/5.
+
+  --- Sample 2/5 --- Press [R] when ready ---
+        ? Sample 2 Accepted (insufficient reference data for quality check).
+        Ready for sample 3/5.
+
+  --- Sample 3/5 --- Press [R] when ready ---
+        ? Sample 3 Accepted: avg distance 1.409 within limit 1.643.
+        Ready for sample 4/5.
+
+  --- Sample 4/5 --- Press [R] when ready ---
+        ? Sample 4 Accepted: avg distance 1.458 within limit 1.969.
+        Ready for sample 5/5.
+
+  --- Sample 5/5 --- Press [R] when ready ---
+        ? Sample 5 Accepted: avg distance 1.317 within limit 1.967.
+  --- Sample 1/5 --- Press [R] when ready ---
+        ? Sample 1 Accepted (insufficient reference data for quality check).
+        Ready for sample 2/5.
+
+  --- Sample 2/5 --- Press [R] when ready ---
+        ? Sample 2 Accepted (insufficient reference data for quality check).
+        Ready for sample 3/5.
+
+  --- Sample 3/5 --- Press [R] when ready ---
+        ? Sample 3 Accepted: avg distance 1.057 within limit 1.561.
+        Ready for sample 4/5.
+
+  --- Sample 4/5 --- Press [R] when ready ---
+        ? Sample 4 Accepted: avg distance 1.128 within limit 1.498.
+        Ready for sample 5/5.
+
+  --- Sample 5/5 --- Press [R] when ready ---
+        ? Sample 5 Accepted: avg distance 1.079 within limit 1.543.
+
+No problems found.
+screenshots: 66 in C:/Users/asus/AppData/Local/Temp/claude/c--Users-asus-Downloads-WaveLock-WaveLock/aa6efc54-7448-4deb-a8ca-f938ce74929c/scratchpad/shots/web
+exit 0
+=== python mobile/tests/e2e_mobile.py <shots>
+testing http://localhost:55077/
+PASS  app boots (Python, numpy, scipy, matcher) in 21.0 s
+PASS  register page
+PASS  face step shown
+PASS  camera running with the real MediaPipe hand landmarker (15 fps, 212.7 ms per frame)
+PASS  synthetic hand input installed (True)
+PASS  gesture step
+PASS  action bar under the camera mirrors 'Record sample'
+PASS  action bar directly below the camera and on screen ({'bottom': 378.75, 'gap': 48, 'vh': 692})
+Traceback (most recent call last):
+  File "C:\Users\asus\Downloads\WaveLock\Semester_2\gesture_auth_project\mobile\tests\e2e_mobile.py", line 291, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\asus\Downloads\WaveLock\Semester_2\gesture_auth_project\mobile\tests\e2e_mobile.py", line 201, in main
+    tap(bar[0]) if bar and bar[0].is_enabled() else key("r")
+                           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\site-packages\selenium\webdriver\remote\webelement.py", line 257, in is_enabled
+    return self._execute(Command.IS_ELEMENT_ENABLED)["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\site-packages\selenium\webdriver\remote\webelement.py", line 572, in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 458, in execute
+    self.error_handler.check_response(response)
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\site-packages\selenium\webdriver\remote\errorhandler.py", line 233, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found in the current frame
+  (Session info: chrome=155.0.8059.86); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff7b3e2e745]
+	(No symbol) [0x7ff7b39e3d00]
+	(No symbol) [0x7ff7b3813f3d]
+	(No symbol) [0x7ff7b381c032]
+	(No symbol) [0x7ff7b381ed95]
+	(No symbol) [0x7ff7b381ee5f]
+	(No symbol) [0x7ff7b386b19b]
+	(No symbol) [0x7ff7b3898ada]
+	(No symbol) [0x7ff7b3862af6]
+	(No symbol) [0x7ff7b38c4b5a]
+	(No symbol) [0x7ff7b3861462]
+	(No symbol) [0x7ff7b3862273]
+	(No symbol) [0x7ff7b3ed17b1]
+	(No symbol) [0x7ff7b3f087c7]
+	(No symbol) [0x7ff7b3efc85e]
+	(No symbol) [0x7ff7b3ba884e]
+	(No symbol) [0x7ff7b39f0415]
+	(No symbol) [0x7ff7b39ebdf4]
+	(No symbol) [0x7ff7b39ebf84]
+	(No symbol) [0x7ff7b39d7f7c]
+	(No symbol) [0x7ffad31adda7]
+	(No symbol) [0x7ffad405ee4c]
+
+exit 1
+=== python mobile/tests/e2e_mobile.py <shots> (second run)
+PASS  nothing starts by itself after the challenge
+PASS  after the challenge the action bar offers 'Start recording'
+PASS  genuine gesture: access granted
+PASS  try again
+PASS  liveness passed again
+PASS  different gesture: access denied
+PASS  try again
+PASS  unanswered challenge: liveness check failed
+PASS  app boots again after reload
+PASS  profile still there after reload (IndexedDB)
+PASS  sign-in log kept: [False, False, True]
+PASS  security page (mobile texts)
+PASS  settings page
+PASS  settings: camera 'Back' selected without an error
+PASS  settings: camera 'Front (selfie)' selected without an error
+PASS  navigation is a bottom tab bar with labels
+PASS  top bar shows the WaveLock brand
+PASS  no console errors or CSP violations
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61874)
+Traceback (most recent call last):
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 708, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+ALL PASSED
+exit 0
