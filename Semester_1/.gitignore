@@ -1,0 +1,41 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+gesture_auth_project/venv/
+
+# Local generated biometric templates
+gesture_auth_project/templates/*
+!gesture_auth_project/templates/.gitkeep
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Not code: kept local only (public repo holds the code, models, tests and README)
+# - report drafts, notes and personal details (unsubmitted report; plagiarism check)
+gesture_auth_project/report/
+gesture_auth_project/notes/
+gesture_auth_project/docs/
+gesture_auth_project/tools/
+gesture_auth_project/project_details.md
+claude.md
+CLAUDE.md
+# - third-party documents (copyrighted papers, another batch's report)
+gesture_auth_project/Reasearch papers/
+gesture_auth_project/sample_report/
+# - Word lock files
+~$*
+
+# Logs and local secrets
+*.log
+.env
+.env.*

@@ -1,0 +1,518 @@
+% ============================================================================
+% WaveLock: Multi-Layered Gesture-Based Biometric Authentication
+% IEEE Conference Paper
+% Revised 2026-10-06 to match the implementation (gesture_compare.py,
+% utils/*.py) and the benchmark outputs of 2026-10-02.
+% ============================================================================
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Space optimization for strict 6-page compliance
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{7pt plus 1.0pt minus 2.0pt}
+\setlength{\floatsep}{6pt plus 1.0pt minus 2.0pt}
+\begin{document}
+
+\title{WaveLock: Multilayer Gesture Authentication Using Hand Anthropometrics and Neuromotor Kinematics}
+
+% Five authors: three on the first row, two on the second (\linebreakand).
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
+\author{
+\IEEEauthorblockN{Kamepalli S. L. Prasanna}
+\IEEEauthorblockA{\textit{Amrita School of Computing} \\
+\textit{Dept. of Computer Science} \\
+\textit{and Engineering} \\
+\textit{Amrita Vishwa Vidyapeetham}\\
+Amaravati, India \\
+kamepalli.prasanna1718@gmail.com}
+\and
+\IEEEauthorblockN{M. Sai Mani}
+\IEEEauthorblockA{\textit{Amrita School of Computing} \\
+\textit{Dept. of Computer Science} \\
+\textit{and Engineering} \\
+\textit{Amrita Vishwa Vidyapeetham}\\
+Amaravati, India \\
+macherlasaimani@gmail.com}
+\and
+\IEEEauthorblockN{D. Srikar Rao}
+\IEEEauthorblockA{\textit{Amrita School of Computing} \\
+\textit{Dept. of Computer Science} \\
+\textit{and Engineering} \\
+\textit{Amrita Vishwa Vidyapeetham}\\
+Amaravati, India \\
+srikarraodonthineni@gmail.com}
+\linebreakand
+\IEEEauthorblockN{Rajavarapu Gautama}
+\IEEEauthorblockA{\textit{Amrita School of Computing} \\
+\textit{Dept. of Computer Science} \\
+\textit{and Engineering} \\
+\textit{Amrita Vishwa Vidyapeetham}\\
+Amaravati, India \\
+rajavarapugautam05@gmail.com}
+\and
+\IEEEauthorblockN{Kandukoori Vedhamsh}
+\IEEEauthorblockA{\textit{Amrita School of Computing} \\
+\textit{Dept. of Computer Science} \\
+\textit{and Engineering} \\
+\textit{Amrita Vishwa Vidyapeetham}\\
+Amaravati, India \\
+vedhamshkandukoori@gmail.com}
+}
+
+\maketitle
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+Knowledge-based authentication is vulnerable to shoulder surfing and smudge attacks, and a copied static biometric cannot be revoked. In-air gesture authentication is contactless, but existing systems match the gross trajectory with Dynamic Time Warping (DTW) and ignore finger semantics, hand anatomy and movement dynamics. We present WaveLock, a multimodal authentication system that runs on a standard RGB webcam. It verifies a user-chosen gesture with 63-dimensional DTW, per-frame finger states, a Levenshtein finger-transition-order gate, a worst-segment check and a wrist-path gate; binds the gesture to the user through five palm-normalized hand-geometry ratios and kinematic features (rhythm, jerk, mid-gesture pauses); and anchors each attempt to the user's face with the YuNet detector and the SFace recognizer. All thresholds are calibrated per user from five enrollment samples with the median absolute deviation, and templates age only under strict confidence guards. In a preliminary simulation-based evaluation (perturbations of one enrolled profile, 30 trials per attack type), zero-effort, stranger-face and look-alike-face attacks were never accepted, whereas an attacker who presents a photograph of the user and replays the user's own motion with rescaled hand geometry was accepted in 9 of 30 trials. We report attack-specific rates, identify the operating points responsible, and leave real-user evaluation and liveness detection to future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Biometric authentication, hand gesture recognition, Dynamic Time Warping, MediaPipe, hand anthropometrics, neuromotor kinematics, face verification, template aging.
+\end{IEEEkeywords}
+
+% ============================================================================
+% SECTION I: INTRODUCTION
+% ============================================================================
+\section{Introduction}
+
+Knowledge-based systems (passwords, PINs, graphic patterns) are open to shoulder-surfing~\cite{tari2006} and smudge attacks~\cite{aviv2010}, and people use short and predictable secrets~\cite{vonzezschwitz2013}. Static biometrics eliminate the memorization problem, but do not allow revocation of compromised traits, and contact sensors can cause hygiene issues when used in communal spaces.
+
+In-air gestures combine an easily revocable secret with behavioral biometric features and use contactless sensors that leave no trace behind. Initial implementations relied on depth sensors and the Leap Motion controller to match fingertip positions with Dynamic Time Warping (DTW)~\cite{airauth,leappassword,dtwknn,inairsig,sakoe1978}, but require specialized hardware and share three limitations:
+
+\begin{enumerate}
+\item \textbf{Trajectory-only matching:} DTW warps the time axis, so it masks localized discrepancies, absorbs omitted finger extensions, and ignores the order of finger transitions.
+\item \textbf{No link to hand anatomy:} after normalization, a differently sized hand can replay the motion path.
+\item \textbf{Neglected neuromotor kinematics:} practiced movements are smooth and low-jerk~\cite{flash1985}, whereas imitation of an observed gesture may hesitate.
+\end{enumerate}
+
+\subsection{Contributions}
+\textbf{WaveLock} runs on a commodity RGB webcam with 3D skeletal hand tracking~\cite{mediapipe} and face verification~\cite{yunet,sface}:
+\begin{itemize}
+\item \textbf{Layered verification:} 63-D DTW, per-frame finger states, a Levenshtein transition-order gate, worst-segment consistency and a wrist-path gate, combined with hand biometrics and a face anchor by a strict conjunction.
+\item \textbf{Palm-normalized anthropometrics:} five hand-geometry ratios normalized by palm length, three of them on the rigid palm plate.
+\item \textbf{Neuromotor kinematic modeling:} velocity rhythm, a jerk ratio and mid-gesture pauses computed on a smoothed copy of the raw recording.
+\item \textbf{Robust calibration and guarded aging:} outlier-rejecting enrollment, MAD threshold calibration, synthetic-cohort uniqueness checks and confidence-guarded template aging.
+\item \textbf{Attack-specific evaluation:} per-attack acceptance rates with confidence intervals and an analysis of every false acceptance.
+\end{itemize}
+
+
+% ============================================================================
+% SECTION II: RELATED WORK
+% ============================================================================
+\section{Related Work}
+\label{sec:related_work}
+
+\textbf{In-air gesture authentication.} AirAuth~\cite{airauth} applied DTW to 3D fingertip coordinates from a short-range depth camera. Leap Password~\cite{leappassword} fused finger measurements and tap latencies (81.17\% GAR at 1\% FAR, 150 users) but remained open to observation attacks (8\% impostor success). Shin et al.~\cite{dtwknn} used DTW-KNN on 27 Leap Motion features (96.73\% accuracy), and Guerra-Segura et al.~\cite{inairsig} used LS-SVM on index-fingertip trajectories (1.20\% EER against skilled forgers); neither models hand anatomy or kinematic hesitation. Guo and Sato~\cite{traceablesig} applied DTW to smartphone IMU data to classify hand dominance. Table~\ref{tab:related_work_comparison} shows that all of these depend on specialized sensors and focus on the alignment of the gross trajectory.
+
+\begin{table}[t]
+\centering
+\caption{Architectural Comparison of In-Air Biometric Authentication Systems}
+\label{tab:related_work_comparison}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{1.8cm}C{1.1cm}C{1.0cm}C{1.0cm}C{1.0cm}C{1.1cm}@{}}
+\toprule
+\textbf{System} & \textbf{Sensor} & \textbf{Finger Gate} & \textbf{Order Gate} & \textbf{Hand Anatomy} & \textbf{Kinematic Layer} \\
+\midrule
+AirAuth~\cite{airauth} & Depth & No & No & No & No \\
+Leap Pass.~\cite{leappassword} & Leap Motion & Partial & Partial & Partial & No \\
+DTW-KNN~\cite{dtwknn} & Leap Motion & No & No & No & No \\
+In-Air Sig.~\cite{inairsig} & Leap Motion & No & No & No & No \\
+Traceable Sig.~\cite{traceablesig} & IMU & No & No & No & No \\
+\textbf{WaveLock} & \textbf{RGB Webcam} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hand geometry.} Sanchez-Reillo et al.~\cite{sanchezreillo2000} measured finger widths and palm dimensions from images of a hand placed on a platform with guiding pegs, which requires contact and a fixed posture. MediaPipe Hands~\cite{mediapipe} enables markerless 21-joint tracking from monocular RGB, but phalanx-based ratios fluctuate under curling because of depth ambiguity. WaveLock therefore normalizes its ratios by palm length and takes three of them from the rigid palm plate.
+
+\textbf{Gesture recognition, fusion and behavior.} Skeleton-based recognizers~\cite{plouffe2016,devineau2018,dhgd2024} \textit{classify} a gesture class across users, whereas authentication must discriminate individuals performing the \textit{same} gesture. Kittler et al.~\cite{kittler1998} showed that the Sum Rule is robust to estimation noise, which motivates our score fusion. Behera et al.~\cite{behera2021} coupled 3D finger motion with EEG (98.5\% accuracy) at the cost of a 14-electrode headset; WaveLock extracts behavioral cues (minimum-jerk smoothness~\cite{flash1985}, dwell pauses) from RGB video alone.
+
+
+% ============================================================================
+% SECTION III: PROPOSED SYSTEM ARCHITECTURE & METHODOLOGY
+% ============================================================================
+\section{Proposed System Architecture}
+\label{sec:architecture}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=7.06in]{fig_architecture.png}
+\caption{WaveLock architecture. The hand landmarks feed three streams (pose, wrist path, kinematic sequence); the face is verified on frames of the same recording. Access requires at least one template to pass every gesture gate, together with FaceOK, AnthroOK and KinOK (Eq.~\ref{eq:final_decision}). Dashed arrows: thresholds and baselines from the enrolled profile; guarded aging follows a GRANTED decision.}
+\label{fig:pipeline_overview}
+\end{figure*}
+
+WaveLock comprises four verification layers, a conjunctive decision rule and a guarded template-aging mechanism (Fig.~\ref{fig:pipeline_overview}). Every check is computed on every attempt; the decision is their logical conjunction.
+
+\subsection{Data Acquisition and Landmark Normalization}
+
+OpenCV captures frames from a monocular RGB webcam at a requested resolution of $640 \times 480$ (the frame rate is not set). MediaPipe Hands~\cite{mediapipe} (at most one hand; detection confidence 0.7, tracking confidence 0.5) extracts 21 landmarks $p_i^{(t)} = (x_i^{(t)}, y_i^{(t)}, z_i^{(t)})$ per frame: index $0$ is the wrist, $1\text{--}4$ the thumb, $5\text{--}8$ the index finger, $9\text{--}12$ the middle, $13\text{--}16$ the ring and $17\text{--}20$ the pinky finger. A recording lasts 3~s and keeps the $N$ frames in which a hand is detected; recordings with fewer than 10 such frames are repeated.
+
+\subsubsection{Spatial and Temporal Normalization}
+Each frame is translated to the wrist and scaled to the unit sphere, making it invariant to the hand's position and its distance from the camera:
+\begin{equation}
+\hat{p}_i^{(t)} = \frac{p_i^{(t)} - p_0^{(t)}}{d_{\max}^{(t)}}, \quad d_{\max}^{(t)} = \max_{i \in \{1, \ldots, 20\}} \big\| p_i^{(t)} - p_0^{(t)} \big\|_2
+\label{eq:spatial_norm}
+\end{equation}
+(the division is skipped if $d_{\max}^{(t)} \le 10^{-6}$). The sequence is flattened to $\mathbf{X} \in \mathbb{R}^{N \times 63}$ and every coordinate is resampled to $T = 60$ frames by linear interpolation, giving the canonical gesture matrix $\mathbf{X}_{\text{norm}} \in \mathbb{R}^{60 \times 63}$.
+
+\subsubsection{Wrist Path}
+Pose normalization discards where the hand travels. A second stream keeps it: the raw wrist positions (with $x$ multiplied by the frame aspect ratio) are centred on their mean, divided by the median palm length $\|p_9 - p_0\|_2$ and resampled to 60 frames. MediaPipe's $z$ is relative to the wrist, so depth motion is not captured.
+
+\subsection{Layer 1: Macro Trajectory and Semantic Verification}
+
+Layer~1 compares the live gesture with each of the five enrolled templates in turn.
+
+\subsubsection{63-Dimensional Dynamic Time Warping (DTW)}
+Dependent multi-dimensional DTW, computed with the C-optimized \texttt{dtaidistance} library, aligns $\mathbf{A}, \mathbf{B} \in \mathbb{R}^{T \times 63}$ with a squared Euclidean local cost and no warping window:
+\begin{equation}
+\begin{split}
+\mathbf{D}(i, j) = \|a_i - b_j\|_2^2 + \min \{&\mathbf{D}(i-1, j),\, \mathbf{D}(i, j-1), \\
+&\mathbf{D}(i-1, j-1)\}
+\end{split}
+\end{equation}
+with $d_{DTW} = \sqrt{\mathbf{D}(T, T)}$. The DTW gate requires $d_{DTW} \le \tau_{DTW}$, and the match score is
+\begin{equation}
+s_{DTW} = \text{clip}\left(1.0 - \frac{d_{DTW}}{\tau_{DTW}}, 0.0, 1.0\right)
+\label{eq:score_dtw}
+\end{equation}
+
+\subsubsection{Finger-State Semantic Analysis}
+To stop an adversary who performs the gross trajectory with incorrect hand postures, per-frame finger extension states are compared. For each finger $f$ with landmarks $(p_{\text{mcp}}, p_{\text{pip}}, p_{\text{dip}}, p_{\text{tip}})$, $\theta_f$ is the angle at the PIP joint between the rays to $p_{\text{mcp}}$ and $p_{\text{tip}}$; the thumb uses its IP joint (landmark 3) between landmarks 1 and 4. A finger is extended ($s_t[f] = 1$) if
+\begin{equation}
+(\theta_f \ge 150.0^\circ) \;\wedge\; (\|p_{\text{tip}} - p_0\|_2 \ge 1.02 \cdot \|p_{\text{pip}} - p_0\|_2)
+\label{eq:finger_state}
+\end{equation}
+The mismatch of $\mathbf{S}_{\text{live}} \in \{0, 1\}^{60 \times 5}$ against $\mathbf{S}_{\text{ref}}$ is
+\begin{equation}
+M_{avg} = \frac{1}{60 \times 5} \sum_{t=1}^{60} \sum_{f=1}^{5} |s_t^{\text{live}}[f] - s_t^{\text{ref}}[f]|
+\end{equation}
+with score $s_{\text{finger}} = \max(0,\; 1 - M_{avg})$.
+
+\subsubsection{Temporal Segment Consistency}
+To stop an adversary who matches most of a gesture but changes a short sub-phase, the 60 frames are split into $K = 6$ segments of 10 frames, $M_k$ is the mismatch of segment $k$ (as $M_{avg}$, over its 10 frames), and
+\begin{equation}
+M_{seg} = \max_{k \in \{1, \ldots, 6\}} M_k, \quad s_{seg} = \max(0,\; 1 - M_{seg})
+\label{eq:segment_max}
+\end{equation}
+The finger gate passes if $M_{avg} \le \tau_{\text{finger}}$ \emph{or} $M_{seg} \le \tau_{seg}$.
+
+\subsubsection{Wrist-Path Gate}
+The wrist paths of the live attempt and the template are compared with the same DTW; the gate requires $d_{path} \le \tau_{path}$. It is active for profiles whose raw recordings were stored at registration.
+
+\subsection{Layer 2: Finger Transition Order Gate}
+
+For sequence passwords such as ``1-4-3'', the transition order carries the credential's entropy. Each finger's states are first smoothed by a majority vote over a 5-frame window (shortened at the ends of the sequence). State changes of the four non-thumb fingers (thumb states are too noisy) then form an ordered event list $E = \{e_1, \ldots, e_M\}$, $e_m = (f, \text{direction})$, e.g., $(\text{idx}, \uparrow)$, with consecutive duplicates removed. Live and template sequences are compared by the normalized Levenshtein distance:
+\begin{equation}
+D_{trans} = \frac{\text{Levenshtein}(E_{\text{live}}, E_{\text{ref}})}{\max(|E_{\text{live}}|, |E_{\text{ref}}|, 1)}
+\label{eq:levenshtein}
+\end{equation}
+The gate requires $D_{trans} \le \tau_{trans}$; high trajectory or finger scores cannot compensate a failed order gate.
+
+\subsection{Layer 3: Hand Biometric Verification}
+
+Layer~3 binds the credential to the user's hand anatomy and motor behavior (Fig.~\ref{fig:biometric_features}).
+
+\subsubsection{Palm-Normalized Anthropometric Ratios}
+Ratios between phalanges (e.g., $\|p_{10}-p_9\| / \|p_9-p_0\|$) change as the fingers curl and the monocular depth of occluded joints becomes unreliable. WaveLock uses five distances normalized by the palm length $L_{\text{palm}} = \|p_9 - p_0\|_2$ (Fig.~\ref{fig:biometric_features}a): palm width $\|p_{17}-p_5\|$, the index and pinky metacarpal diagonals $\|p_5-p_0\|$ and $\|p_{17}-p_0\|$, the extended index length $\|p_8-p_5\|$ and the thumb span $\|p_5-p_2\|$. The first three lie on the rigid palm plate; the last two depend on the index finger and the thumb and therefore on posture.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=3.44in]{fig_biometric_features.jpg}
+\caption{Layer~3 features. (a)~The five ratios on the MediaPipe landmarks (schematic hand; shaded: palm plate). (b)~Fingertip velocity-envelope features (illustrative curves, not measured data; dotted line: near-zero level for dwell detection).}
+\label{fig:biometric_features}
+\end{figure}
+
+\subsubsection{Anthropometric Consensus Rule}
+To suppress tracking noise, the live signature $\mathbf{r}_{\text{live}} \in \mathbb{R}^5$ is the per-ratio median over the 60 frames. The enrolled baseline $\mathbf{r}_{\text{base}}$ is the mean of the five template signatures. With $\delta_i = |r_i^{\text{live}} - r_i^{\text{base}}| / r_i^{\text{base}}$ and $\bar{\delta} = \frac{1}{5}\sum_i \delta_i$:
+\begin{equation}
+\text{AnthroOK} \iff (\bar{\delta} \le \tau_A) \;\wedge\; \left( \sum_{i=1}^{5} \mathbf{1}[\delta_i \le 2.2 \cdot \tau_A] \ge 4 \right)
+\label{eq:anthro_rule}
+\end{equation}
+where $\tau_A$ is 1.6 times the largest relative deviation among the enrollment signatures, clamped to $[0.12, 0.25]$, and $\text{AnthroConf} = \max(0, 1 - \bar{\delta}/(1.6\,\tau_A))$.
+
+\subsubsection{Neuromotor Kinematic Profiling}
+Practiced movements follow the minimum-jerk model~\cite{flash1985}. Differentiating raw landmarks amplifies tracking jitter, so kinematics use a separate sequence: the raw frames are spatially normalized (Eq.~\ref{eq:spatial_norm}), smoothed at the native frame rate with a Savitzky--Golay filter~\cite{savitzky1964} (order 3, window 15\% of $N$, odd, at least 5) and resampled to 60 frames with a cubic spline. On this sequence:
+
+\textit{1) Fingertip Velocity Envelope:} the frame-to-frame displacement of the four fingertips $F = \{8, 12, 16, 20\}$ is averaged:
+\begin{equation}
+v_t = \frac{1}{4} \sum_{f \in F} \|p_f^{(t)} - p_f^{(t-1)}\|_2, \quad t \in \{2, \ldots, 60\}
+\end{equation}
+
+\textit{2) 10-Bin Rhythm Histogram:} $\mathbf{v} \in \mathbb{R}^{59}$ is split into 10 bins of 5 values (the last absorbs the remainder); the bin means are normalized to unit sum, giving $\mathbf{b}$, and $d_{\text{rhythm}} = \|\mathbf{b}_{\text{live}} - \mathbf{b}_{\text{base}}\|_2$.
+
+\textit{3) Jerk Ratio:} the mean absolute second difference of the speed, $\text{MAJ} = \frac{1}{57}\sum_{t=2}^{58} |v_{t+1} - 2v_t + v_{t-1}|$, is compared with the user's baseline as $\text{JerkRatio} = \text{MAJ}_{\text{live}} / \text{MAJ}_{\text{base}}$.
+
+\textit{4) Peak Phase and Dwell:} the peak phase is the normalized time of maximum $v_t$; $\text{Dwell}_{\text{mid}}$ is the longest run within frames 10--50 in which $v_t$ stays below 20\% of its mean, and $\text{Dwell}_{\max} = \max(5, \text{largest enrollment dwell} + 3)$.
+
+Kinematics pass iff:
+\begin{equation}
+\begin{split}
+\text{KinOK} \iff &(d_{\text{rhythm}} \le \tau_K) \;\wedge\; (\text{JerkRatio} \le 1.75) \\
+&\;\wedge\; (|\text{PeakPhase}_{\text{live}} - \text{PeakPhase}_{\text{base}}| \le 0.40) \\
+&\;\wedge\; (\text{Dwell}_{\text{mid}} \le \text{Dwell}_{\max})
+\end{split}
+\label{eq:kin_rule}
+\end{equation}
+where $\tau_K$ is 1.6 times the largest enrollment rhythm deviation, clamped to $[0.35, 0.55]$. The kinematic confidence is
+\begin{equation}
+\text{KinConf} = 0.45 \cdot s_{\text{rhythm}} + 0.30 \cdot s_{\text{jerk}} + 0.25 \cdot s_{\text{dwell}}
+\end{equation}
+
+\subsection{Layer 4: Face Anchor}
+At registration, the YuNet detector~\cite{yunet} locates the largest face (detection score $\ge 0.70$) and the SFace recognizer~\cite{sface} produces 128-D embeddings of five frames, whose mean is L2-normalized and stored. During authentication, up to six evenly spaced frames of the same recording are compared with this embedding by cosine similarity. FaceOK holds iff the median cosine is at least 0.530 \emph{and} a majority of the frames with a detected face pass individually, so one lucky frame cannot unlock and one occluded frame cannot lock out. A median in $[0.400, 0.530)$ is reported as a look-alike. The 0.530 threshold is stricter than SFace's published operating point of 0.363. Profiles without an enrolled face skip this layer.
+
+\subsection{Score Fusion and Decision Rule}
+
+Following Kittler's Sum Rule~\cite{kittler1998}, the three gesture scores of each template are fused:
+\begin{equation}
+S_{fused} = 0.45 \cdot s_{DTW} + 0.30 \cdot s_{\text{finger}} + 0.25 \cdot s_{seg}
+\label{eq:score_fusion}
+\end{equation}
+Template $j$ passes the gesture gates if
+\begin{equation}
+\begin{split}
+\text{GestOK}_j \iff\; &(d_{DTW} \le \tau_{DTW}) \wedge (D_{trans} \le \tau_{trans}) \\
+&\wedge (M_{avg} \le \tau_{\text{finger}} \vee M_{seg} \le \tau_{seg}) \\
+&\wedge (d_{path} \le \tau_{path}) \wedge (S_{fused} \ge 0.55)
+\end{split}
+\end{equation}
+and the decision is a strict conjunction:
+\begin{equation}
+\begin{split}
+\text{GRANTED} \iff\; &\big(\exists j : \text{GestOK}_j\big) \wedge \text{FaceOK} \\
+&\wedge \text{AnthroOK}' \wedge \text{KinOK}
+\end{split}
+\label{eq:final_decision}
+\end{equation}
+$\text{AnthroOK}' = \text{AnthroOK}$, except for a \emph{soft-consensus} override: a failed anatomy check is waived if KinOK holds, the face matches with a raw cosine $\ge 0.70$, $\text{AnthroConf} \ge 0.35$ and $0.6\,\text{AnthroConf} + 0.4\,\text{KinConf} \ge 0.50$. It tolerates postures that inflate one ratio, but it relaxes anatomy exactly when the face match is strong, which a photograph also produces. A denied attempt reports every failed condition.
+
+\subsection{Guarded Template Aging}
+
+After a grant, templates are updated conservatively to track drift without enabling poisoning. Only attempts with $d_{DTW} \le 0.70 \cdot \tau_{DTW}$, $\text{AnthroConf} \ge 0.85$, $\text{KinConf} \ge 0.65$ and, if a face is enrolled, a face confidence $\ge 0.70$ qualify. The template with the highest mean DTW distance to the others is replaced by the live gesture if the live gesture's mean distance to the remaining templates is lower, and all thresholds are recalibrated on the updated set.
+
+% ============================================================================
+% SECTION IV: ENROLLMENT PROTOCOL & CALIBRATION
+% ============================================================================
+\section{Enrollment Protocol and Calibration}
+\label{sec:enrollment}
+
+\subsection{Quality-Gated Sample Collection}
+After the face capture, the user records the gesture five times (3~s each). From sample $k = 3$ onwards, a sample is rejected as an outlier if
+\begin{equation}
+\text{mean}_{j < k} \text{DTW}(\mathbf{T}_k, \mathbf{T}_j) > 1.40 \cdot \text{median}_{a < b < k} \text{DTW}(\mathbf{T}_a, \mathbf{T}_b)
+\end{equation}
+and the user records it again; after three retries the sample is accepted so that registration cannot stall.
+
+\subsection{Robust Threshold Calibration via MAD}
+From the five templates, $\binom{5}{2} = 10$ pairwise distances $\mathbf{d}$ are computed for each metric. With $\hat{\sigma}_{\text{robust}} = 1.4826 \cdot \text{median}(|d_i - \tilde{d}|)$ and $\tilde{d} = \text{median}(\mathbf{d})$, the DTW threshold is
+\begin{equation}
+\begin{split}
+\tau_{DTW} = \max\!\Big( \min\!\big( &\max(\tilde{d} + 2.5\hat{\sigma}_{\text{robust}},\; P_{90} \cdot 1.15), \\
+&d_{\max} \cdot 1.25 \big),\; 2.0 \Big)
+\end{split}
+\label{eq:tau_dtw}
+\end{equation}
+$\tau_{path}$ uses the same rule on the wrist paths with a floor of 3.0. The thresholds for finger-state mismatch ($\tau_{\text{finger}}$), transition order ($\tau_{trans}$) and segment maximum ($\tau_{seg}$) are each the maximum pairwise value plus a margin ($+0.08$, $+0.08$, $+0.10$), clamped to fixed floors and ceilings.
+
+\subsection{Cohort Uniqueness Validation}
+To warn users who choose a trivial gesture, the templates are compared with a library $\mathcal{C}$ of six synthetic gestures: a static open hand, a static fist, an open--close wave every 15 frames, raising index$\rightarrow$pinky, raising pinky$\rightarrow$index, and random finger flutter. The uniqueness ratio is
+\begin{equation}
+\rho = \frac{\min_{\mathbf{C} \in \mathcal{C}, j} \text{DTW}(\mathbf{T}_j, \mathbf{C})}{\max_{a, b} \text{DTW}(\mathbf{T}_a, \mathbf{T}_b)}
+\end{equation}
+and the user is warned if $\rho < 1.50$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{wavelock_ui_evaluation.jpg}
+\caption{Authentication dashboard on the enrolled profile (real attempts). Left: genuine attempt, face cosine 0.74, $d_{DTW} = 1.43$ ($\tau_{DTW} = 2.00$), 4/4 gesture gates, anatomy and kinematics passed, GRANTED. Right: a different gesture with a verified face (cosine 0.76), $d_{DTW} = 8.86$, 0/4 gesture gates, DENIED. The value labeled ``Fused Multi-Score'' is $S_{fused}$.}
+\label{fig:prototype_ui}
+\end{figure}
+
+% ============================================================================
+% SECTION V: EXPERIMENTAL EVALUATION
+% ============================================================================
+\section{Experimental Evaluation}
+\label{sec:experiments}
+
+\subsection{Setup and Measured Enrollment}
+
+WaveLock was implemented in Python 3.12 with MediaPipe Hands 0.10.21, OpenCV (YuNet and SFace ONNX models), \texttt{dtaidistance} and NumPy/SciPy. One development profile was enrolled by the authors from five real recordings. Its ten pairwise DTW distances were 0.714--1.185 (median 0.852); the calibrated $\tau_{DTW}$ of 1.298 was lifted to 2.0 by the floor in Eq.~\ref{eq:tau_dtw}, and three of the five gesture-gate thresholds lie at their floors. Fig.~\ref{fig:prototype_ui} shows two real attempts on this profile: a genuine attempt that was granted and a different gesture that was denied although the face was verified.
+
+\subsection{Simulated Attacks and Threat Model}
+
+Two benchmark scripts call the production decision function directly, with 30 trials per cohort. All probes are derived from the five enrolled templates:
+\begin{itemize}
+\item \textbf{Genuine:} templates with $\pm 8\%$ non-linear time warping and Gaussian noise ($\sigma = 0.005$).
+\item \textbf{Zero-effort:} the six cohort-library gestures.
+\item \textbf{Copied gesture, distinct hand:} the user's motion replayed with palm width scaled by 0.70, 0.75, 1.25 or 1.30, finger length by 0.75--1.30 and thumb span by 0.80--1.25.
+\item \textbf{Copied gesture, similar hand:} geometry changed by at most 8\% plus a 6--11-frame frozen pause.
+\item \textbf{Jerky:} geometry changed by at most 12\%, with repeated 2--4-frame freezes and forward jumps ($\sigma = 0.007$).
+\end{itemize}
+The hand-only benchmark (Table~\ref{tab:cohort_results}) runs without a face. The multimodal benchmark (Table~\ref{tab:multimodal_results}) attaches to each probe a synthetic 128-D face vector at an \emph{assumed} cosine to the enrolled embedding: 0.62--0.85 for the genuine user, 0.58--0.78 for a photograph of the user, 0.41--0.52 for a look-alike and random vectors for strangers.
+
+The copied-gesture attacker is therefore a \emph{perfect replay} of the user's trajectory, timing and finger order with altered geometry, far stronger than a human imitator. The benchmarks do not exercise the wrist-path gate or the smoothed kinematic sequence, and in the similar-hand generator the inserted pause is erased by the noise added afterwards, so that cohort tests anatomy only. All benchmark results are SIMULATED.
+
+\subsection{Results}
+
+Tables~\ref{tab:cohort_results} and~\ref{tab:multimodal_results} report the number of accepted trials per cohort. For impostor cohorts this is the attack-specific acceptance rate, which corresponds to the impostor attack presentation match rate of ISO/IEC 30107-3~\cite{iso30107}; we do not pool attacks into one FAR, because the pooled value depends only on which attacks are included. Intervals are 95\% Clopper--Pearson~\cite{clopper1934}: 0/30 corresponds to $[0, 11.6]\%$.
+
+\begin{table}[t]
+\centering
+\caption{Hand-Only Benchmark (No Face): Accepted Trials of 30 (SIMULATED)}
+\label{tab:cohort_results}
+\footnotesize
+\begin{tabular}{@{}L{3.3cm}C{1.1cm}C{1.1cm}C{1.1cm}@{}}
+\toprule
+\textbf{Cohort} & \textbf{Gesture gates} & \textbf{+Anthro} & \textbf{+Anthro +Kin} \\
+\midrule
+Genuine variations & 27 & 27 & 27 \\
+Zero-effort & 0 & 0 & 0 \\
+Copied, distinct hand & 6 & 6 & 6 \\
+Copied, similar hand & 30 & 30 & 30 \\
+Copied, jerky & 29 & 29 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Multimodal Benchmark: Accepted Trials of 30 (SIMULATED; Face Cosines Assumed)}
+\label{tab:multimodal_results}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.95cm}C{0.95cm}C{1.0cm}C{0.95cm}C{0.8cm}@{}}
+\toprule
+\textbf{Cohort} & \textbf{Gesture only} & \textbf{+Anthro +Kin} & \textbf{Face only} & \textbf{Full} \\
+\midrule
+Genuine & 28 & 28 & 30 & 28 \\
+Zero-effort, stranger face & 0 & 0 & 0 & 0 \\
+Copied, distinct hand, stranger face & 10 & 10 & 0 & 0 \\
+Copied, similar hand, stranger face & 29 & 29 & 0 & 0 \\
+Photo of user + copied gesture & 9 & 9 & 30 & 9 \\
+Look-alike face + similar hand & 27 & 27 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textit{Gesture gates} rejected every zero-effort attempt.
+\item \textit{Hand anatomy} changed no result in either benchmark: copied motion with a similar hand passed 29--30 of 30 trials.
+\item \textit{Kinematics} rejected all 30 jerky probes, 29 of which had passed the gesture gates.
+\item \textit{The face anchor} rejected every stranger and look-alike probe, including 27 look-alike probes that passed all hand checks.
+\item \textit{Photo attacks:} all nine full-system acceptances came from the photo cohort (9/30, $[14.7, 49.4]\%$), whose face cosines pass by construction. A replay of the 180 multimodal trials showed that all nine had $d_{DTW}$ of 1.47--1.84, above the calibrated 1.298 but below the floor of 2.0, and a palm-width ratio 23--33\% off that still satisfied Eq.~\ref{eq:anthro_rule}; soft consensus never fired. Using the calibrated $\tau_{DTW}$, or requiring every ratio within $\tau_A$, removes all nine without rejecting a synthetic genuine probe. Neither change was adopted, because synthetic genuine probes vary less than real attempts.
+\item \textit{Genuine acceptance} was 27/30 and 28/30; the probes are derived from the enrollment templates, so this is optimistic.
+\end{itemize}
+
+\subsection{Informal Real-User Observations}
+In a small test that was not logged, three users enrolled; observers who had watched a user's gesture made five attempts against each profile, and none of the 15 was accepted ($[0, 21.8]\%$). Four of six genuine attempts were accepted; the reasons for the two rejections were not recorded ($[4.3, 77.7]\%$ false rejections). A photograph of an enrolled user shown on a phone screen passed the face stage.
+
+% ============================================================================
+% SECTION VI: DISCUSSION & LIMITATIONS
+% ============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+The layers contribute unevenly: the gesture gates stop zero-effort attempts, the face anchor stops stranger and look-alike faces, and kinematics stops hesitant imitation, while the anatomy rule in its current form adds no protection against a replayed motion. The evaluation is preliminary: all attack results are simulated from one enrolled profile with assumed face similarities, and no real-world FAR or FRR is claimed. Further limitations are: no liveness detection (a photograph passes the face stage; video replay is untested); thresholds that sit at their floors for a consistent user; a lenient anatomy rule and the soft-consensus override; the thumb excluded from the order gate; depth ignored by the wrist path; untested masks; and single-hand gestures only. Future work will evaluate logged attempts from multiple users across days with attack-specific rates, and add liveness detection.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We introduced WaveLock, a webcam-only authentication system that combines 63-D DTW, finger-state semantics, a transition-order gate, a wrist-path gate, palm-normalized anthropometrics, neuromotor kinematics and a face anchor in a strict conjunction. Preliminary simulated attacks show that the layers reject zero-effort, stranger-face, look-alike and hesitant attacks, and they identify the operating points that admit a photo-plus-replay attacker, which guides the real-user evaluation and liveness work that follows.
+
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{22}
+
+\bibitem{airauth}
+M.~T.~I. Aumi and S.~Kratz, ``AirAuth: A biometric authentication system using in-air hand gestures,'' in \textit{Proc. CHI}, 2014, pp. 499--502.
+
+\bibitem{leappassword}
+A.~Chahar, S.~Yadav, I.~Nigam, R.~Singh, and M.~Vatsa, ``A Leap Password based verification system,'' in \textit{Proc. IEEE BTAS}, 2015, pp. 1--6.
+
+\bibitem{dtwknn}
+J.~Shin, M.~A.~M. Hasan, and M.~Maniruzzaman, ``Hand gesture authentication using optimal feature selection and DTW-KNN,'' in \textit{Proc. ICECC}, 2022, pp. 1--5.
+
+\bibitem{inairsig}
+E.~Guerra-Segura, A.~Ortega-P\'{e}rez, and C.~M. Travieso, ``In-air signature verification system using Leap Motion,'' \textit{Expert Syst. Appl.}, vol. 165, p. 113797, 2021.
+
+\bibitem{traceablesig}
+Y.~Guo and H.~Sato, ``Traceable in-air signature 3D restoration record structure and in-air dominant hand biometric based on Dynamic Time Warping algorithm,'' in \textit{Proc. ICAIBD}, 2023, pp. 822--829.
+
+\bibitem{sanchezreillo2000}
+R.~Sanchez-Reillo, C.~Sanchez-Avila, and A.~Gonzalez-Marcos, ``Biometric identification through hand geometry measurements,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 22, no. 10, pp. 1168--1171, 2000.
+
+\bibitem{mediapipe}
+F.~Zhang \textit{et al.}, ``MediaPipe Hands: On-device real-time hand tracking,'' \textit{arXiv preprint arXiv:2006.10214}, 2020.
+
+\bibitem{plouffe2016}
+G.~Plouffe and A.-M. Cretu, ``Static and dynamic hand gesture recognition in depth data using Dynamic Time Warping,'' \textit{IEEE Trans. Instrum. Meas.}, vol. 65, no. 2, pp. 305--316, 2016.
+
+\bibitem{devineau2018}
+G.~Devineau, W.~Xi, F.~Moutarde, and J.~Yang, ``Deep learning for hand gesture recognition on skeletal data,'' in \textit{Proc. IEEE FG}, 2018, pp. 106--113.
+
+\bibitem{dhgd2024}
+M.~Okano, J.-Q. Liu, T.~Tateyama, and Y.-W. Chen, ``DHGD: Dynamic Hand Gesture Dataset for skeleton-based gesture recognition and baseline evaluations,'' in \textit{Proc. IEEE ICCE}, 2024, pp. 1--4.
+
+\bibitem{behera2021}
+S.~K. Behera, P.~Kumar, D.~P. Dogra, and P.~P. Roy, ``A robust biometric authentication system for handheld electronic devices by intelligently combining 3D finger motions and cerebral responses,'' \textit{IEEE Trans. Consumer Electronics}, vol. 67, no. 1, pp. 58--67, 2021.
+
+\bibitem{kittler1998}
+J.~Kittler, M.~Hatef, R.~P.~W. Duin, and J.~Matas, ``On combining classifiers,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 20, no. 3, pp. 226--239, 1998.
+
+\bibitem{flash1985}
+T.~Flash and N.~Hogan, ``The coordination of arm movements: An experimentally confirmed mathematical model,'' \textit{J. Neurosci.}, vol. 5, no. 7, pp. 1688--1703, 1985.
+
+\bibitem{sakoe1978}
+H.~Sakoe and S.~Chiba, ``Dynamic programming algorithm optimization for spoken word recognition,'' \textit{IEEE Trans. Acoust., Speech, Signal Process.}, vol. 26, no. 1, pp. 43--49, 1978.
+
+\bibitem{tari2006}
+F.~Tari, A.~Ozok, and S.~H. Holden, ``A comparison of perceived and real shoulder-surfing risks between alphanumeric and graphical passwords,'' in \textit{Proc. SOUPS}, 2006, pp. 56--66.
+
+\bibitem{aviv2010}
+A.~J. Aviv, K.~Gibson, E.~Mossop, M.~Blaze, and J.~M. Smith, ``Smudge attacks on smartphone touch screens,'' in \textit{Proc. USENIX WOOT}, 2010, pp. 1--7.
+
+\bibitem{vonzezschwitz2013}
+E.~von Zezschwitz, A.~De~Luca, and H.~Hussmann, ``Survival of the shortest: A retrospective analysis of influencing factors on password composition,'' in \textit{Proc. INTERACT}, Springer, 2013, pp. 460--467.
+
+\bibitem{yunet}
+W.~Wu, H.~Peng, and S.~Yu, ``YuNet: A tiny millisecond-level face detector,'' \textit{Mach. Intell. Res.}, vol. 20, no. 5, pp. 656--665, 2023.
+
+\bibitem{sface}
+Y.~Zhong, W.~Deng, J.~Hu, D.~Zhao, X.~Li, and D.~Wen, ``SFace: Sigmoid-constrained hypersphere loss for robust face recognition,'' \textit{IEEE Trans. Image Process.}, vol. 30, pp. 2587--2598, 2021.
+
+\bibitem{savitzky1964}
+A.~Savitzky and M.~J.~E. Golay, ``Smoothing and differentiation of data by simplified least squares procedures,'' \textit{Anal. Chem.}, vol. 36, no. 8, pp. 1627--1639, 1964.
+
+\bibitem{clopper1934}
+C.~J. Clopper and E.~S. Pearson, ``The use of confidence or fiducial limits illustrated in the case of the binomial,'' \textit{Biometrika}, vol. 26, no. 4, pp. 404--413, 1934.
+
+\bibitem{iso30107}
+\textit{Information Technology -- Biometric Presentation Attack Detection -- Part 3: Testing and Reporting}, ISO/IEC 30107-3:2017, 2017.
+
+\end{thebibliography}
+
+\end{document}
